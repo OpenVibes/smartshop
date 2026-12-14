@@ -228,7 +228,7 @@ export function money(v, cur = "INR", { short = false } = {}) {
   if (!fmts[key]) {
     try {
       fmts[key] = new Intl.NumberFormat(cur === "INR" ? "en-IN" : undefined, { style: "currency", currency: cur || "INR",
-        maximumFractionDigits: 0, notation: short ? "compact" : "standard" });
+        maximumFractionDigits: short ? 1 : 0, notation: short ? "compact" : "standard" });
     } catch { fmts[key] = { format: (n) => `${cur} ${Math.round(n).toLocaleString()}` }; }
   }
   return fmts[key].format(v);

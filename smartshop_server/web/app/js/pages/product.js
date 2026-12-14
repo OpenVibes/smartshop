@@ -34,6 +34,7 @@ function chart(offers, cur) {
     for (let i = 1; i < s.pts.length; i++) d += `H${x(s.pts[i].t)}V${y(s.pts[i].v)}`;
     d += `H${x(t1)}`;
     mk("path", { d, class: "l", stroke: s.color });
+    mk("circle", { cx: x(t1), cy: y(s.pts[s.pts.length - 1].v), r: 3.5, fill: s.color });   // today's price, even with one point
   }
   return h("div", svg, h("div.legend", series.map((s) => h("span", h("i", { style: { background: s.color } }), s.o.seller))));
 }

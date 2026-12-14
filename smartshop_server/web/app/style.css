@@ -228,6 +228,7 @@ h2.sec .btn { text-transform: none; letter-spacing: 0; font-size: 13px; }
 .pp-title h1 { font-size: 27px; letter-spacing: -.025em; line-height: 1.2; margin: 6px 0 6px; font-weight: 720; }
 .pp-title .summary { color: var(--text-2); font-size: 15px; }
 .buybox { margin: 20px 0; padding: 16px 18px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.buybox > .grow { flex: 1 1 260px; }
 .buybox .big { font-size: 30px; font-weight: 780; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
 .why { border-left: 3px solid var(--accent); padding: 10px 14px; background: var(--accent-soft); border-radius: 0 var(--r-sm) var(--r-sm) 0; margin: 16px 0; color: var(--text); }
 .why .who { font-size: 12px; color: var(--accent); font-weight: 650; margin-bottom: 3px; display: flex; gap: 6px; align-items: center; }
