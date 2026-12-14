@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SmartShop · Every store on one card.</title>
+  <meta name="description" content="A self-hosted shopping board your AI agents fill: one card per product with every store's price and link, collections with a basket, price history, side-by-side compare and a verdict from local AI.">
+  <meta name="theme-color" content="#0E0D0B">
+  <meta property="og:title" content="SmartShop · Every store on one card.">
+  <meta property="og:description" content="Write what you need. An agent searches the stores and puts every price on one card, on your own server. You compare and decide.">
+  <meta property="og:image" content="https://openvibes.github.io/smartshop/assets/og.png">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" id="top">
+    <a class="brand" href="#top" aria-label="SmartShop home">
+      <img src="assets/icon.svg" alt="" width="30" height="30">
+      <span>SmartShop</span>
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#features">Features</a>
+      <a href="#screens">Screens</a>
+      <a href="#how">How it works</a>
+      <a href="#install">Install</a>
+    </nav>
+    <a class="gh" href="https://github.com/OpenVibes/smartshop" aria-label="SmartShop on GitHub">
+      <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      <span>GitHub</span>
+    </a>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-label="Introduction">
+      <canvas id="tags" aria-hidden="true"></canvas>
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="pill"><span class="dot" aria-hidden="true"></span>Open source · self-hosted · v0.1.0</p>
+          <h1>
+            <span class="line">Every <span class="roll" id="roll" aria-live="polite"><span class="roll-word">store</span></span></span>
+            <span class="line">on one card.</span>
+          </h1>
+          <p class="lede">Write what you need. An agent searches the stores and puts each product on a card with every store's price and link, in collections on your own server. You compare, and decide.</p>
+          <div class="ctas">
+            <a class="btn primary" href="#install">Install a server</a>
+            <a class="btn" href="https://github.com/OpenVibes/smartshop">View on GitHub</a>
+            <a class="btn ghost" href="#screens">See the screens →</a>
+          </div>
+        </div>
+
+        <div class="mock-wrap">
+          <div class="mock" id="mock" role="img" aria-label="Live example of SmartShop: an agent works on an ask and builds a product card store by store; the cheapest store turns green and the collection's basket total updates">
+            <div class="mock-bar">
+              <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="mock-url">my-server:8910/app/</span>
+            </div>
+            <div class="mock-head">
+              <div>
+                <p class="crumb">Shop / Collection</p>
+                <p class="mock-title"><span aria-hidden="true">🖥️</span> Home Server</p>
+              </div>
+              <div class="mock-stats">
+                <span><b id="m-items">5</b><small>items</small></span>
+                <span><b id="m-basket">₹13,645</b><small>basket</small></span>
+              </div>
+            </div>
+            <div class="budget"><i id="m-budget" style="width:55%"></i></div>
+            <div class="mock-body">
+              <div class="ask">
+                <p class="ask-q">Find useful accessories for my laptop home server, two stores each.</p>
+                <p class="ask-meta"><span class="state" id="m-state"><i></i>Working</span> Claude Code on my-pc</p>
+                <ol class="notes" id="m-notes"></ol>
+              </div>
+              <article class="pcard" id="m-card">
+                <div class="shelf" id="m-shelf"></div>
+                <div class="pinfo">
+                  <p class="brandline" id="m-brand">QUILLO · ACCESSORIES</p>
+                  <p class="pname" id="m-name">Quillo 7-Port Powered USB 3.0 Hub</p>
+                  <p class="pprice"><b id="m-price">—</b> <span id="m-at"></span></p>
+                  <p class="saving" id="m-saving">&nbsp;</p>
+                  <ul class="offers" id="m-offers"></ul>
+                </div>
+              </article>
+            </div>
+            <div class="agent" id="m-agent" aria-hidden="true">
+              <span class="agent-dot"></span>
+              <code id="m-call">smartshop.add_product(ask_id=7, …)</code>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="marquee" aria-label="Works with">
+      <div class="track">
+        <ul>
+          <li>Claude Code</li><li>Codex</li><li>Any MCP client</li><li>Ollama</li><li>JSON-LD</li><li>Open Graph</li><li>Docker</li><li>Tailscale</li><li>WireGuard</li><li>SQLite</li><li>Chrome</li><li>Safari</li><li>Firefox</li><li>Your phone's browser</li>
+        </ul>
+        <ul aria-hidden="true">
+          <li>Claude Code</li><li>Codex</li><li>Any MCP client</li><li>Ollama</li><li>JSON-LD</li><li>Open Graph</li><li>Docker</li><li>Tailscale</li><li>WireGuard</li><li>SQLite</li><li>Chrome</li><li>Safari</li><li>Firefox</li><li>Your phone's browser</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="SmartShop in numbers">
+      <div class="stat"><b data-count="1">0</b><span>card per product, however many stores sell it.</span></div>
+      <div class="stat"><b data-count="12" data-suffix=" h">0</b><span>between price checks, on their own.</span></div>
+      <div class="stat"><b data-count="28">0</b><span>MCP tools, so an agent fills your collections.</span></div>
+      <div class="stat"><b data-count="0">0</b><span>things it will ever buy for you. The decision stays yours.</span></div>
+    </section>
+
+    <section class="section" id="features" aria-label="Features">
+      <p class="kicker">What you get</p>
+      <h2>Close the twenty tabs.</h2>
+      <p class="sub">Every product you're weighing sits on one card, and every store that sells it is a line on that card, cheapest first.</p>
+      <div class="cards">
+        <article class="card">
+          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M7 14h6M7 17h4"/><path d="M16 14.5l1.5 1.5 2.5-3"/></svg></div>
+          <h3>Every store on one card</h3>
+          <p>Picture, specs, pros and cons, and one line per store with its price, MRP, stock and link. The cheapest in-stock store is marked, with what it saves.</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></div>
+          <h3>Paste a link, get a card</h3>
+          <p>SmartShop reads the store page's own product data for name, price, stock and picture. A second store's link for the same product adds a line, not a duplicate.</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 3 8-8"/><path d="M15 7h5v5"/></svg></div>
+          <h3>Prices that keep up</h3>
+          <p>Store pages are re-read every 12 hours. Every price is kept as history per store, drops show on the home page, and a target price flags a deal.</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="7" height="14" rx="1.5"/><rect x="14" y="5" width="7" height="14" rx="1.5"/><path d="M5.5 9h2M5.5 12h2M16.5 9h2M16.5 12h2"/></svg></div>
+          <h3>Compare, with a verdict</h3>
+          <p>Up to six products side by side, specs lined up by name. A model on your own server writes a short "buy this one, because" from the facts on the cards.</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16h5"/></svg></div>
+          <h3>Built for your agents</h3>
+          <p>Claude Code, Codex or any MCP client reads your collections, adds products with several stores and updates prices. Everything it does is logged, and you can undo it.</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="16" r="3"/><path d="M18 14.6V16l1 .8"/></svg></div>
+          <h3>Asks that run while you're away</h3>
+          <p>Queue a request with a collection and a price cap. A small runner on any machine starts the agent, and its notes and cards appear live.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="screens" aria-label="Screens">
+      <p class="kicker">Screens</p>
+      <h2>A shop where you're the only customer.</h2>
+      <div class="tabs" role="tablist" aria-label="Screenshots">
+        <button role="tab" aria-selected="true" data-shot="0">Home</button>
+        <button role="tab" aria-selected="false" data-shot="1">Collection</button>
+        <button role="tab" aria-selected="false" data-shot="2">Product</button>
+        <button role="tab" aria-selected="false" data-shot="3">Compare</button>
+        <button role="tab" aria-selected="false" data-shot="4">Asks</button>
+      </div>
+      <figure class="shot">
+        <div class="shot-bar" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span><span class="mock-url">my-server:8910/app/</span></div>
+        <div class="shot-frame">
+          <img class="on" src="assets/shots/home.webp" width="1440" height="900" loading="lazy" alt="SmartShop home: an ask box, two agent asks (one waiting, one being worked on with its notes), and three collections with picture mosaics, basket totals and budget bars">
+          <img src="assets/shots/collection.webp" width="1440" height="900" loading="lazy" alt="A Home Server collection: basket ₹17,843 of a ₹25,000 budget, an agent's ask in progress, filter chips and product cards showing the best store and the saving">
+          <img src="assets/shots/product.webp" width="1440" height="900" loading="lazy" alt="A UPS product page: lowest price of three stores, why the agent picked it, and a table of stores with price, stock and price history">
+          <img src="assets/shots/compare.webp" width="1440" height="900" loading="lazy" alt="Two UPS models side by side with prices, stores and specs lined up, and a verdict from the local model">
+          <img src="assets/shots/asks.webp" width="1440" height="900" loading="lazy" alt="The asks page: a box to write a request, idea chips, an online runner, and asks that are waiting, working and done">
+        </div>
+        <figcaption>From the built-in demo: made-up products, made-up stores and drawn pictures.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section" id="how" aria-label="How it works">
+      <p class="kicker">How it works</p>
+      <h2>You ask. An agent shops. You decide.</h2>
+      <div class="flow" id="flow">
+        <div class="node">
+          <span class="node-ico" aria-hidden="true">✍️</span>
+          <b>You</b>
+          <p>Write an ask in the web app: what you're building, a collection, a price cap.</p>
+        </div>
+        <div class="wire" aria-hidden="true"><i></i></div>
+        <div class="node">
+          <span class="node-ico" aria-hidden="true">🔎</span>
+          <b>An agent</b>
+          <p>The runner starts Claude Code or Codex with web search and SmartShop's tools, and nothing else.</p>
+        </div>
+        <div class="wire" aria-hidden="true"><i></i></div>
+        <div class="node">
+          <span class="node-ico" aria-hidden="true">🏷️</span>
+          <b>SmartShop</b>
+          <p>Cards land in your collection, every store on each, then prices are re-checked on their own.</p>
+        </div>
+      </div>
+      <div class="facts">
+        <div><h3>Yours, at home</h3><p>One Docker container with SQLite and the product pictures in a volume on your server. No accounts anywhere else, no telemetry.</p></div>
+        <div><h3>Private network</h3><p>Meant for Tailscale or WireGuard. The link reader fetches only public store pages and refuses every private address, even after redirects.</p></div>
+        <div><h3>Never buys</h3><p>Agents are told to read, not to sign in, pay or enter details. Asks run on leases, so a crashed runner never holds one.</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="install" aria-label="Install">
+      <p class="kicker">Install</p>
+      <h2>Three commands to your own shop.</h2>
+      <ol class="steps">
+        <li>
+          <h3>Get the code onto your server</h3>
+          <div class="code"><pre><code>git clone https://github.com/OpenVibes/smartshop.git</code></pre><button class="copy" type="button">Copy</button></div>
+        </li>
+        <li>
+          <h3>Start it, then make your account</h3>
+          <div class="code"><pre><code>cd smartshop/server &amp;&amp; docker compose up -d --build</code></pre><button class="copy" type="button">Copy</button></div>
+          <p>Open <code>http://&lt;server&gt;:8910/app/</code>. The first account is the owner; sign-ups close after it.</p>
+        </li>
+        <li>
+          <h3>Hand it to your agent</h3>
+          <div class="code"><pre><code>claude mcp add --transport http smartshop http://&lt;server&gt;:8910/mcp --header "Authorization: Bearer shk_…"</code></pre><button class="copy" type="button">Copy</button></div>
+          <p>Make the key in Settings → AI access. Codex, the runner and other clients are in the <a href="https://github.com/OpenVibes/smartshop#give-it-to-your-agents">README</a>.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="final" aria-label="Get started">
+      <h2>Let the agent open the tabs.</h2>
+      <div class="ctas">
+        <a class="btn dark" href="#install">Install a server</a>
+        <a class="btn outline" href="https://github.com/OpenVibes/smartshop">View on GitHub</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <a class="brand" href="#top"><img src="assets/icon.svg" alt="" width="24" height="24"><span>SmartShop</span></a>
+    <p>MIT licensed. Part of OpenVibes.</p>
+    <p class="fine">Not affiliated with any store or with the makers of Claude Code, Codex or Ollama.</p>
+    <a href="https://github.com/OpenVibes/smartshop">GitHub</a>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
