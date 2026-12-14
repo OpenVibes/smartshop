@@ -40,7 +40,7 @@ PRESETS: dict[str, dict[str, Any]] = {
     },
     "codex": {
         "model": "",
-        "cmd": ["codex", "exec", "--skip-git-repo-check", "--color", "never", "-c", "tools.web_search=true",
+        "cmd": ["codex", "exec", "--skip-git-repo-check", "--color", "never", "-c", "web_search=\"live\"",
                 "-c", "mcp_servers.smartshop.url=\"{mcp_url}\"",
                 "-c", "mcp_servers.smartshop.bearer_token_env_var=\"SMARTSHOP_KEY\"", "{model_flag}", "-"],
     },
@@ -205,9 +205,10 @@ def main(argv: list[str] | None = None) -> int:
     for k in ("server", "key_file", "name", "workdir", "region", "poll"):
         if getattr(a, k) is not None:
             cfg[k] = getattr(a, k)
-    if a.agents:
-        cfg["agents"] = [x.strip() for x in a.agents.split(",") if x.strip()]
-    cfg.setdefault("agents", ["claude"])
+    agents = a.agents or cfg.get("agents") or "claude"
+    if isinstance(agents, str):
+        agents = agents.split(",")
+    cfg["agents"] = [x.strip() for x in agents if x and x.strip()]
     cfg.setdefault("name", platform.node().split(".")[0] or "runner")
     key = os.environ.get("SMARTSHOP_KEY") or cfg.get("key") or ""
     if not key and cfg.get("key_file"):

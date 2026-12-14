@@ -82,7 +82,7 @@ def test_runner_runs_an_agent_and_closes_unfinished_asks(live, tmp_path):
         """))
     fake.chmod(fake.stat().st_mode | stat.S_IEXEC)
     cfg = tmp_path / "runner.json"
-    cfg.write_text(json.dumps({"server": live.url, "key": live.key, "name": "test-box", "agents": ["fake"],
+    cfg.write_text(json.dumps({"server": live.url, "key": live.key, "name": "test-box", "agents": "fake, claude",
                                "workdir": str(tmp_path / "work"),
                                "agent_settings": {"fake": {"cmd": [sys.executable, str(fake), "--mcp", "{mcp_file}"]}}}))
     assert runner.main(["--config", str(cfg), "--once"]) == 0
