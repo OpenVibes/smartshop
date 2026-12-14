@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartShop</title>
+<meta name="theme-color" content="#0E0D0B">
+<link rel="icon" href="/favicon.png">
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #0E0D0B; color: #F2EFE9; font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 14vh 24px 80px; }
+  .logo { display: flex; align-items: center; gap: 14px; }
+  .logo img { width: 56px; height: 56px; border-radius: 14px; }
+  h1 { font-size: clamp(38px, 7vw, 64px); letter-spacing: -.04em; line-height: 1.02; margin: 34px 0 14px; }
+  h1 em { font-style: normal; color: #FFB02E; }
+  p.lead { color: #C2BDB3; font-size: 19px; max-width: 40ch; }
+  a.btn { display: inline-block; margin-top: 22px; background: #FFB02E; color: #1E1403; font-weight: 700; padding: 12px 20px; border-radius: 9px; text-decoration: none; }
+  a.ghost { background: transparent; color: #C2BDB3; border: 1px solid #3A3732; margin-left: 8px; }
+  ul { list-style: none; padding: 0; margin: 64px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+  li { border: 1px solid #2A2824; border-radius: 10px; padding: 16px 18px; background: #161512; color: #C2BDB3; font-size: 14.5px; }
+  li b { display: block; color: #F2EFE9; margin-bottom: 4px; font-size: 15.5px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="logo"><img src="/icon-256.png" alt=""><b style="font-size:20px">SmartShop</b></div>
+  <h1>Every store<br>on <em>one card.</em></h1>
+  <p class="lead">Your own shopping board. Agents find products and prices across stores while you're away; you compare and decide.</p>
+  <a class="btn" href="/app/">Open SmartShop</a><a class="btn ghost" href="/api/docs">API docs</a>
+  <ul>
+    <li><b>Collections and cards</b>Each product is one card with every store's price, link, stock and price history.</li>
+    <li><b>Agents shop for you</b>Queue an ask; an agent with SmartShop's MCP researches and adds cards, posting progress live.</li>
+    <li><b>Compare, then decide</b>Side by side: where to buy, specs lined up, and a verdict from your own server's model.</li>
+  </ul>
+</main>
+</body>
+</html>
