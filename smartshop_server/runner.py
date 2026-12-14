@@ -63,6 +63,8 @@ How to work:
    direct image_url, summary, why it fits this request, 4-8 specs as [name, value], short pros and cons, and
    offers from two or more stores when you can find them: each the store's product page URL and the price
    you saw there. If you can't see a price, leave it out (read_links=true lets SmartShop try).
+   Don't drop a pick that fits just because you found only one priced store: add it with the stores you
+   have (a store link without a price is fine) and say so in `why`. Cover every part of the request.
 4. Post a short `ask_note` now and then (e.g. "Added 3 of 6: switches done, looking at UPS units").
 5. When two or more picks compete for the same job, save a `create_comparison` with a short verdict.
 6. End with `finish_ask` (ask_id={id}): 2-4 sentences on what you added, the best value pick, and anything
