@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="https://openvibes.github.io/smartshop/"><b>Website</b></a> ·
+  <a href="https://smartshop.servewell.site/"><b>Website</b></a> ·
   <a href="https://github.com/OpenVibes/smartshop/releases/latest/download/SmartShop_demo.mp4"><b>Watch the film</b></a> ·
   <a href="#run-it"><b>Run it</b></a> ·
   <a href="#give-it-to-your-agents">Connect agents</a> ·
