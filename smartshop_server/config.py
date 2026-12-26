@@ -25,6 +25,9 @@ class Settings:
     refresh_hours: float = 12.0                     # SmartShop re-reads store pages this often (0 = never)
     allow_private_fetch: bool = False               # tests only: let the link reader reach 127.0.0.1
     lease_minutes: float = 20.0                     # an ask a worker went quiet on goes back to the queue
+    tz: str = "UTC"                                 # what `today` means in lists, searches and `changes`
+    notify_url: str = ""                            # alerts to Pingdesk; off unless both are set
+    notify_key: str = ""
     demo: bool = False
     run_background: bool = True
 
@@ -42,5 +45,8 @@ class Settings:
             model=os.environ.get("SMARTSHOP_MODEL", "qwen2.5:7b"),
             refresh_hours=float(os.environ.get("SMARTSHOP_REFRESH_HOURS", "12")),
             lease_minutes=float(os.environ.get("SMARTSHOP_LEASE_MINUTES", "20")),
+            tz=os.environ.get("SMARTSHOP_TZ", "UTC").strip() or "UTC",
+            notify_url=os.environ.get("NOTIFY_URL", "").strip(),
+            notify_key=os.environ.get("NOTIFY_KEY", "").strip(),
             demo=_on("SMARTSHOP_DEMO", "off"),
         )

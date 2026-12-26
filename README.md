@@ -127,6 +127,7 @@ Then ask it things like *"I'm building a server with my laptop. Find useful acce
 | Tools | What they do |
 |---|---|
 | `shop_overview`, `list_collections`, `list_products`, `get_product`, `list_comparisons`, `recent_activity` | Look around (read keys too) |
+| `changes` | What was made, changed or deleted in a time range, and by whom (read keys too) |
 | `read_link` | Read a product page: name, price, stock, picture |
 | `add_product`, `add_offer`, `update_offer`, `remove_offer`, `update_product`, `set_picture` | Fill cards; `add_product` takes several store links and reads them |
 | `create_collection`, `add_to_collection`, `remove_from_collection`, `trash_product`, `undo` | Organise |
@@ -134,6 +135,12 @@ Then ask it things like *"I'm building a server with my laptop. Find useful acce
 | `queue_ask`, `list_asks`, `next_ask`, `ask_note`, `finish_ask` | Work through asks |
 
 The REST API is the same surface (`/api/docs` on your server), for scripts.
+
+## What happened, and alerts
+
+Every list takes a time range, in the API and over MCP: `from`, `to` (a date, a time, or words such as `yesterday` and `last 7 days`) and `by=created|updated`. `changes` (`GET /api/v1/changes`) tells what was made, changed or deleted in that range, by you, an agent or SmartShop itself. The trash is never emptied, so what was deleted stays listed. The rules are in [docs/CHANGES.md](docs/CHANGES.md).
+
+With `NOTIFY_URL` and `NOTIFY_KEY` set, SmartShop posts an alert for each change to that address (`POST /api/v1/alerts`); without them it sends nothing. `smartshop.ask.created` needs an agent when you wrote the ask. All others are for information: `ask.claimed`, `.done`, `.failed`, `.cancelled`, `.retried`, `product.created`, `.updated`, `.deleted`, `.restored`, `offer.created`, `.price_changed`, `.deleted`, `.restored`, `.updated`, and `collection` and `comparison` with `.created`, `.updated`, `.deleted`, `.restored`.
 
 ## Asks and the runner
 
@@ -173,6 +180,8 @@ Set these in `server/.env`. Deploys never overwrite it.
 | `SMARTSHOP_AI` | `on` | Local AI verdicts through Ollama |
 | `SMARTSHOP_OLLAMA` | `http://127.0.0.1:11434` | Where Ollama is |
 | `SMARTSHOP_MODEL` | `qwen2.5:7b` | Which Ollama model writes verdicts |
+| `SMARTSHOP_TZ` | `UTC` | Time zone for words such as `today`, e.g. `Europe/Berlin` |
+| `NOTIFY_URL`, `NOTIFY_KEY` | empty | Where alerts about changes go, and the key for it; empty = off |
 | `SMARTSHOP_DATA` | `/data` | Database and pictures (the volume inside the container) |
 
 ## How it works
@@ -235,6 +244,9 @@ The web app is plain ES modules with no build step: edit `smartshop_server/web/a
 smartshop_server/
   app.py           FastAPI app, background refresher, landing and /app
   shop.py          collections, products, offers, prices, asks, comparisons, undo
+  changes.py       `changes`: the activity log in the words of docs/CHANGES.md
+  timewords.py     `yesterday`, `last 7 days` and dates, for `from` and `to`
+  notify.py        alerts, kept in the database until they are sent
   fetcher.py       safe fetch + product page reader + pictures
   mcp_tools.py     MCP tools (full and read scopes)
   routes_*.py      REST API

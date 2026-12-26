@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "smartshop"
-version = "0.1.0"
+version = "0.1.1"
 description = "SmartShop: every store on one card. A self-hosted shopping board that agents fill in."
 readme = "README.md"
 license = { text = "MIT" }

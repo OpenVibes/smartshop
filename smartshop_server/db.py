@@ -13,7 +13,9 @@ from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Iterator
+from typing import Any, Callable, Iterator
+
+from .notify import init_outbox
 
 SCHEMA_VERSION = 1
 
@@ -161,6 +163,9 @@ CREATE TABLE IF NOT EXISTS activity(
 );
 """
 
+# Columns that came after 0.1.0: (table, column, type). They may be null, so an older version can still open the file.
+ADDED = [("asks", "updated_at", "REAL"), ("activity", "actor_type", "TEXT")]
+
 
 class ShopError(Exception):
     status = 400
@@ -208,9 +213,11 @@ class Actor:
 
     who: str
     via: str
+    kind: str | None = None                         # me | agent | app, where `via` doesn't tell
 
 
-SYSTEM = Actor("SmartShop", "smartshop")
+SYSTEM_VIA = "smartshop"
+SYSTEM = Actor("SmartShop", SYSTEM_VIA)
 
 
 def iso(ts: float | None) -> str | None:
@@ -239,6 +246,10 @@ class DB:
         c = sqlite3.connect(self.path, timeout=30)
         c.execute("PRAGMA journal_mode=WAL")
         c.executescript(SCHEMA)
+        init_outbox(c)
+        for table, column, kind in ADDED:
+            if column not in {r[1] for r in c.execute(f"PRAGMA table_info({table})")}:
+                c.execute(f"ALTER TABLE {table} ADD COLUMN {column} {kind}")
         if c.execute("SELECT version FROM schema_version").fetchone() is None:
             c.execute("INSERT INTO schema_version(version) VALUES(?)", (SCHEMA_VERSION,))
         c.commit()
@@ -252,8 +263,15 @@ class DB:
             c.execute("PRAGMA foreign_keys=ON")
             c.execute("PRAGMA synchronous=NORMAL")
             c.execute("PRAGMA busy_timeout=30000")
-            self._local.c = c
+            self._local.c, self._local.after = c, []
         return c
+
+    def after(self, fn: Callable[[], Any]) -> None:
+        """Run `fn` once the open transaction is saved (never, if it fails); at once when there is none."""
+        if self.conn().in_transaction:
+            self._local.after.append(fn)
+        else:
+            fn()
 
     def q(self, sql: str, args: tuple | list | dict = ()) -> list[dict[str, Any]]:
         return [dict(r) for r in self.conn().execute(sql, args).fetchall()]
@@ -280,8 +298,12 @@ class DB:
             yield c
             c.execute("COMMIT")
         except BaseException:
+            self._local.after = []
             c.execute("ROLLBACK")
             raise
+        done, self._local.after = self._local.after, []
+        for fn in done:
+            fn()
 
     def meta(self, key: str, default: Any = None) -> Any:
         return jload(self.val("SELECT value FROM meta WHERE key=?", (key,)), default)

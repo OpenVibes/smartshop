@@ -5,9 +5,9 @@ from __future__ import annotations
 import asyncio
 import json
 import time
-from typing import Any
+from typing import Annotated, Any
 
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, Query, Request
 from fastapi.responses import FileResponse, StreamingResponse
 from pydantic import BaseModel, Field
 
@@ -16,6 +16,8 @@ from .deps import current, need_full
 from .shop import Shop
 
 router = APIRouter(prefix="/api/v1")
+
+From = Annotated[str | None, Query(alias="from")]        # `from`, `to` and `by`: docs/CHANGES.md
 
 
 def shop(request: Request) -> Shop:
@@ -161,9 +163,9 @@ def overview(request: Request) -> dict[str, Any]:
 
 
 @router.get("/collections")
-def collections(request: Request) -> dict[str, Any]:
+def collections(request: Request, start: From = None, to: str | None = None, by: str = "") -> dict[str, Any]:
     current(request)
-    return {"collections": shop(request).collections()}
+    return {"collections": shop(request).collections(start, to, by)}
 
 
 @router.post("/collections")
@@ -175,11 +177,11 @@ def create_collection(body: CollectionIn, request: Request) -> dict[str, Any]:
 
 @router.get("/collections/{ref}")
 def get_collection(ref: str, request: Request, q: str = "", sort: str = "new", status: str = "",
-                   category: str = "") -> dict[str, Any]:
+                   category: str = "", start: From = None, to: str | None = None, by: str = "") -> dict[str, Any]:
     current(request)
     s = shop(request)
     col = s.collection_out(s.collection_row(ref))
-    return {"collection": col, "products": s.products(col["id"], q, status, category, sort=sort),
+    return {"collection": col, "products": s.products(col["id"], q, status, category, sort=sort, start=start, end=to, by=by),
             "asks": [a for a in s.asks("", 30) if a["collection"] and a["collection"]["id"] == col["id"]][:8]}
 
 
@@ -209,9 +211,11 @@ def categories(request: Request) -> dict[str, Any]:
 
 @router.get("/products")
 def products(request: Request, q: str = "", collection: str = "", status: str = "", category: str = "",
-             favorite: bool = False, sort: str = "new", trashed: bool = False, limit: int = 500) -> dict[str, Any]:
+             favorite: bool = False, sort: str = "new", trashed: bool = False, limit: int = 500,
+             start: From = None, to: str | None = None, by: str = "") -> dict[str, Any]:
     current(request)
-    return {"products": shop(request).products(collection or None, q, status, category, favorite, sort, limit, trashed)}
+    return {"products": shop(request).products(collection or None, q, status, category, favorite, sort, limit, trashed,
+                                               start, to, by)}
 
 
 @router.post("/products")
@@ -307,9 +311,10 @@ def image(name: str, request: Request) -> FileResponse:
 # ---------------------------------------------------------------------------- asks
 
 @router.get("/asks")
-def asks(request: Request, status: str = "", limit: int = 50) -> dict[str, Any]:
+def asks(request: Request, status: str = "", limit: int = 50, start: From = None, to: str | None = None,
+         by: str = "") -> dict[str, Any]:
     current(request)
-    return {"asks": shop(request).asks(status, max(1, min(200, limit))), "runners": runners(request)["runners"]}
+    return {"asks": shop(request).asks(status, max(1, min(200, limit)), start, to, by), "runners": runners(request)["runners"]}
 
 
 @router.post("/asks")
@@ -384,9 +389,9 @@ def runners(request: Request) -> dict[str, Any]:
 # ---------------------------------------------------------------------------- comparisons
 
 @router.get("/comparisons")
-def comparisons(request: Request) -> dict[str, Any]:
+def comparisons(request: Request, start: From = None, to: str | None = None, by: str = "") -> dict[str, Any]:
     current(request)
-    return {"comparisons": shop(request).comparisons()}
+    return {"comparisons": shop(request).comparisons(start, to, by)}
 
 
 @router.post("/comparisons")
@@ -442,10 +447,20 @@ async def ai_status(request: Request) -> dict[str, Any]:
 
 # ---------------------------------------------------------------------------- activity, live events
 
-@router.get("/activity")
-def activity(request: Request, limit: int = 60, before: int | None = None) -> dict[str, Any]:
+@router.get("/changes")
+def changes(request: Request, start: From = None, to: str | None = None, kinds: str | None = None,
+            actor: str | None = None, limit: int = 50, cursor: str | None = None) -> dict[str, Any]:
+    """What was made, changed or deleted, by whom, newest first. `kinds` are separated by commas."""
     current(request)
-    return {"activity": shop(request).activity(limit, before)}
+    return shop(request).changes.list(start, to, kinds, actor, limit, cursor)
+
+
+@router.get("/activity")
+def activity(request: Request, limit: int = 60, before: int | None = None, start: From = None,
+             to: str | None = None) -> dict[str, Any]:
+    """The same log in the shop's own words, with what undo needs."""
+    current(request)
+    return {"activity": shop(request).activity(limit, before, start, to)}
 
 
 @router.post("/activity/{aid}/undo")

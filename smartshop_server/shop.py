@@ -10,16 +10,20 @@ import base64
 import hashlib
 import re
 import time
+from functools import wraps
 from pathlib import Path
 from typing import Any, Callable
 
-from . import fetcher
+from . import changes, fetcher, timewords
 from .bus import Bus
 from .db import DB, SYSTEM, Actor, Conflict, Invalid, NotFound, iso, jdump, jload
+from .notify import Notifier
 
 STATUSES = ("idea", "shortlist", "bought", "skip")
 ASK_STATES = ("queued", "working", "done", "failed", "cancelled")
 MAX_COMPARE = 6
+# When an ask last changed. Rows from before 0.1.1, or written by an older version since, have no `updated_at`.
+ASK_UPDATED = "MAX(COALESCE(updated_at,0),COALESCE(started_at,0),COALESCE(finished_at,0),created_at)"
 
 
 def slugify(text: str, fallback: str = "collection") -> str:
@@ -69,10 +73,21 @@ def _specs(v: Any) -> list[list[str]]:
     return out[:40]
 
 
+def together(fn: Callable[..., Any]) -> Callable[..., Any]:
+    """The change, its line in the log and its alert are saved in one transaction, or none of them."""
+    @wraps(fn)
+    def run(self: "Shop", *a: Any, **kw: Any) -> Any:
+        with self.db.tx():
+            return fn(self, *a, **kw)
+    return run
+
+
 class Shop:
     def __init__(self, db: DB, data: Path, bus: Bus, currency: str = "INR", allow_private_fetch: bool = False,
-                 lease_minutes: float = 20.0):
+                 lease_minutes: float = 20.0, tz: str = "UTC", notifier: Notifier | None = None):
         self.db, self.bus, self.currency = db, bus, currency
+        self.tz, self.notifier = timewords.zone(tz), notifier or Notifier("smartshop", db.path)
+        self.changes = changes.Changes(db, tz)
         self.images = data / "images"
         self.images.mkdir(parents=True, exist_ok=True)
         self.allow_private = allow_private_fetch
@@ -82,21 +97,44 @@ class Shop:
 
     # ================================================================== activity
 
+    def publish(self, event: dict[str, Any]) -> None:
+        """Tell the browsers, once the change is saved."""
+        self.db.after(lambda: self.bus.publish(event))
+
+    @together
     def log(self, a: Actor, action: str, target: str, detail: dict[str, Any] | None = None,
             undo: dict[str, Any] | None = None) -> int:
-        aid = self.db.x("INSERT INTO activity(t,who,via,action,target,detail,undo) VALUES(?,?,?,?,?,?,?)",
-                        (time.time(), a.who[:80], a.via, action, target[:200], jdump(detail or {}),
-                         jdump(undo) if undo else None)).lastrowid
-        self.bus.publish({"type": "activity", "id": aid, "action": action})
+        """Every change passes here: a line in the log, and an alert when they are switched on."""
+        t = time.time()
+        aid = self.db.x("INSERT INTO activity(t,who,via,action,target,detail,undo,actor_type) VALUES(?,?,?,?,?,?,?,?)",
+                        (t, a.who[:80], a.via, action, target[:200], jdump(detail or {}),
+                         jdump(undo) if undo else None, a.kind)).lastrowid
+        if self.notifier.enabled:
+            self._alert(a, action, target, detail or {}, t)
+        self.publish({"type": "activity", "id": aid, "action": action})
         return aid
 
-    def activity(self, limit: int = 60, before: int | None = None) -> list[dict[str, Any]]:
-        rows = self.db.q("SELECT * FROM activity WHERE (? IS NULL OR id<?) ORDER BY id DESC LIMIT ?",
-                         (before, before, max(1, min(200, limit))))
+    def _alert(self, a: Actor, action: str, target: str, detail: dict[str, Any], t: float) -> None:
+        undone = self.db.one("SELECT * FROM activity WHERE id=?", (detail["activity"],)) if action == "undo" else None
+        said, actor = changes.describe(action, detail, undone), changes.actor(a)
+        act = said["kind"] == "smartshop.ask.created" and actor["type"] == "me"
+        about = jload(undone["detail"], {}) if undone else detail
+        self.notifier.enqueue(self.db.conn(), kind=said["kind"], object=said["object"],
+                              summary=f"{target}: {said['summary']}" if said["summary"] else target, actor=actor,
+                              needs="agent" if act else "info", priority="normal" if act else "low",
+                              fetch=changes.fetch(said["object"], about), at=timewords.iso(t, self.tz))
+        self.db.after(self.notifier.wake)
+
+    def activity(self, limit: int = 60, before: int | None = None, start: str | None = None,
+                 end: str | None = None) -> list[dict[str, Any]]:
+        where, args = timewords.within(start, end, tz=self.tz, created="t")
+        rows = self.db.q(f"SELECT * FROM activity WHERE {' AND '.join(['(? IS NULL OR id<?)', *where])} "
+                         "ORDER BY id DESC LIMIT ?", (before, before, *args, max(1, min(200, limit))))
         return [{"id": r["id"], "at": iso(r["t"]), "who": r["who"], "via": r["via"], "action": r["action"],
                  "target": r["target"], "detail": jload(r["detail"], {}),
                  "can_undo": bool(r["undo"]) and not r["undone_at"], "undone": bool(r["undone_at"])} for r in rows]
 
+    @together
     def undo(self, a: Actor, activity_id: int) -> dict[str, Any]:
         r = self.db.one("SELECT * FROM activity WHERE id=?", (activity_id,))
         if not r:
@@ -126,7 +164,7 @@ class Shop:
                     self._set_trashed("products", pid, time.time())
             self.db.x("UPDATE activity SET undone_at=? WHERE id=?", (time.time(), activity_id))
         self.log(a, "undo", r["target"], {"undid": r["action"], "activity": activity_id})
-        self.bus.publish({"type": "changed"})
+        self.publish({"type": "changed"})
         return {"ok": True, "undid": r["action"], "target": r["target"]}
 
     def _set_trashed(self, table: str, i: int, at: float | None) -> None:
@@ -149,8 +187,10 @@ class Shop:
             raise NotFound(f"No collection called {ref_s!r}.")
         return row
 
-    def collections(self) -> list[dict[str, Any]]:
-        rows = self.db.q("SELECT * FROM collections WHERE trashed_at IS NULL ORDER BY updated_at DESC")
+    def collections(self, start: str | None = None, end: str | None = None, by: str = "") -> list[dict[str, Any]]:
+        where, args = timewords.within(start, end, by, self.tz)
+        rows = self.db.q(f"SELECT * FROM collections WHERE {' AND '.join(['trashed_at IS NULL', *where])} "
+                         "ORDER BY updated_at DESC", args)
         return [self.collection_out(r) for r in rows]
 
     def collection_out(self, c: dict[str, Any]) -> dict[str, Any]:
@@ -176,6 +216,7 @@ class Shop:
                 "covers": [f"/api/v1/images/{h}.webp" for h in covers], "asks_working": working, "asks_waiting": waiting,
                 "created_at": iso(c["created_at"]), "updated_at": iso(c["updated_at"])}
 
+    @together
     def create_collection(self, a: Actor, name: str, description: str = "", emoji: str = "",
                           budget: Any = None) -> tuple[dict[str, Any], bool]:
         name = _clip(name, 80)
@@ -193,9 +234,10 @@ class Shop:
                         "VALUES(?,?,?,?,?,?,?)", (slug, name, _clip(description, 500), _clip(emoji, 8),
                                                   _price(budget, "budget"), t, t)).lastrowid
         self.log(a, "collection.create", name, {"collection": cid}, {"op": "trash", "table": "collections", "id": cid})
-        self.bus.publish({"type": "collection", "id": cid})
+        self.publish({"type": "collection", "id": cid})
         return self.collection_out(self.collection_row(cid)), True
 
+    @together
     def update_collection(self, a: Actor, ref: Any, name: str | None = None, description: str | None = None,
                           emoji: str | None = None, budget: Any = "keep") -> dict[str, Any]:
         c = self.collection_row(ref)
@@ -215,15 +257,16 @@ class Shop:
         self.db.x(f"UPDATE collections SET {', '.join(k + '=?' for k in fields)} WHERE id=?", (*fields.values(), c["id"]))
         self.log(a, "collection.update", c["name"], {"collection": c["id"], "fields": list(old)},
                  {"op": "set", "table": "collections", "id": c["id"], "fields": old})
-        self.bus.publish({"type": "collection", "id": c["id"]})
+        self.publish({"type": "collection", "id": c["id"]})
         return self.collection_out(self.collection_row(c["id"]))
 
+    @together
     def trash_collection(self, a: Actor, ref: Any) -> dict[str, Any]:
         c = self.collection_row(ref)
         self.db.x("UPDATE collections SET trashed_at=? WHERE id=?", (time.time(), c["id"]))
         self.log(a, "collection.trash", c["name"], {"collection": c["id"]},
                  {"op": "restore", "table": "collections", "id": c["id"]})
-        self.bus.publish({"type": "collection", "id": c["id"]})
+        self.publish({"type": "collection", "id": c["id"]})
         return {"ok": True}
 
     def _touch_collections(self, cids: list[int]) -> None:
@@ -324,7 +367,7 @@ class Shop:
                         "worker": asks[r["ask_id"]]["worker"]} if r["ask_id"] in asks else None,
             }
             if r["trashed_at"]:
-                p["trashed_at"] = iso(r["trashed_at"])
+                p["trashed_at"] = p["deleted_at"] = iso(r["trashed_at"])
             if full:
                 ids = [x["id"] for x in o]
                 hist: dict[int, list[Any]] = {i: [] for i in ids}
@@ -342,7 +385,8 @@ class Shop:
 
     def products(self, collection: Any = None, q: str = "", status: str = "", category: str = "",
                  favorite: bool | None = None, sort: str = "new", limit: int = 500,
-                 trashed: bool = False) -> list[dict[str, Any]]:
+                 trashed: bool = False, start: str | None = None, end: str | None = None,
+                 by: str = "") -> list[dict[str, Any]]:
         where, args = ["p.trashed_at IS " + ("NOT NULL" if trashed else "NULL")], []
         join = ""
         if collection not in (None, ""):
@@ -362,6 +406,8 @@ class Shop:
                          "lower(p.summary) LIKE ? OR lower(p.specs) LIKE ? OR EXISTS(SELECT 1 FROM offers o "
                          "WHERE o.product_id=p.id AND o.trashed_at IS NULL AND lower(o.seller) LIKE ?))")
             args += [f"%{word}%"] * 6
+        conds, times = timewords.within(start, end, by, self.tz, "p.created_at", "p.updated_at")
+        where, args = where + conds, args + times
         rows = self.db.q(f"SELECT p.* FROM products p {join} WHERE {' AND '.join(where)} "
                          f"ORDER BY p.{'trashed_at' if trashed else 'created_at'} DESC LIMIT ?",
                          (*args, max(1, min(2000, limit))))
@@ -494,20 +540,22 @@ class Shop:
             if warn:
                 warnings.append(warn)
         added_offers = []
-        for o in offers:
-            try:
-                added_offers.append(self._upsert_offer(a, pid, o, log=False)["id"])
-            except Invalid as e:
-                warnings.append(f"Offer skipped: {e.detail}")
-        p = self.product(pid)
-        self.log(a, "product.merge" if merged else "product.add", p["name"],
-                 {"product": pid, "offers": len(added_offers), "collections": cids, "ask": ask_id},
-                 None if merged else {"op": "trash", "table": "products", "id": pid})
+        with self.db.tx():
+            for o in offers:
+                try:
+                    added_offers.append(self._upsert_offer(a, pid, o, log=False)["id"])
+                except Invalid as e:
+                    warnings.append(f"Offer skipped: {e.detail}")
+            p = self.product(pid)
+            self.log(a, "product.merge" if merged else "product.add", p["name"],
+                     {"product": pid, "offers": len(added_offers), "collections": cids, "ask": ask_id},
+                     None if merged else {"op": "trash", "table": "products", "id": pid})
         if ask:
             self._renew(ask["id"])
-        self.bus.publish({"type": "product", "id": pid, "new": not merged, "collections": cids, "ask": ask_id})
+        self.publish({"type": "product", "id": pid, "new": not merged, "collections": cids, "ask": ask_id})
         return {"product": p, "merged": merged, "warnings": warnings}
 
+    @together
     def update_product(self, a: Actor, pid: Any, **fields: Any) -> dict[str, Any]:
         p = self.product_row(pid)
         sets: dict[str, Any] = {}
@@ -547,7 +595,7 @@ class Shop:
         if not quiet:
             self.log(a, "product.update", p["name"], {"product": p["id"], "fields": [k for k in old if k != "norm"]},
                      {"op": "set", "table": "products", "id": p["id"], "fields": old})
-        self.bus.publish({"type": "product", "id": p["id"]})
+        self.publish({"type": "product", "id": p["id"]})
         return self.product(p["id"])
 
     def set_picture(self, a: Actor, pid: Any, image_url: str = "", image_base64: str = "") -> dict[str, Any]:
@@ -562,27 +610,32 @@ class Shop:
                 sha, src = self.save_image(self.get_image(image_url.strip())), image_url.strip()[:1000]
         except (ValueError, TypeError) as e:
             raise Invalid("That isn't valid base64.") from e
-        self.db.x("UPDATE products SET image=?, image_source=?, updated_at=? WHERE id=?", (sha, src, time.time(), p["id"]))
-        self.log(a, "product.picture", p["name"], {"product": p["id"]},
-                 {"op": "set", "table": "products", "id": p["id"],
-                  "fields": {"image": p["image"], "image_source": p["image_source"]}})
-        self.bus.publish({"type": "product", "id": p["id"]})
+        with self.db.tx():
+            self.db.x("UPDATE products SET image=?, image_source=?, updated_at=? WHERE id=?",
+                      (sha, src, time.time(), p["id"]))
+            self.log(a, "product.picture", p["name"], {"product": p["id"]},
+                     {"op": "set", "table": "products", "id": p["id"],
+                      "fields": {"image": p["image"], "image_source": p["image_source"]}})
+        self.publish({"type": "product", "id": p["id"]})
         return self.product(p["id"])
 
+    @together
     def trash_product(self, a: Actor, pid: Any) -> dict[str, Any]:
         p = self.product_row(pid)
         self.db.x("UPDATE products SET trashed_at=? WHERE id=?", (time.time(), p["id"]))
         self.log(a, "product.trash", p["name"], {"product": p["id"]}, {"op": "restore", "table": "products", "id": p["id"]})
-        self.bus.publish({"type": "product", "id": p["id"], "gone": True})
+        self.publish({"type": "product", "id": p["id"], "gone": True})
         return {"ok": True}
 
+    @together
     def restore_product(self, a: Actor, pid: Any) -> dict[str, Any]:
         p = self.product_row(pid, trashed=True)
         self.db.x("UPDATE products SET trashed_at=NULL WHERE id=?", (p["id"],))
         self.log(a, "product.restore", p["name"], {"product": p["id"]}, {"op": "trash", "table": "products", "id": p["id"]})
-        self.bus.publish({"type": "product", "id": p["id"]})
+        self.publish({"type": "product", "id": p["id"]})
         return self.product(p["id"])
 
+    @together
     def link(self, a: Actor, pid: Any, collection: Any, on: bool = True) -> dict[str, Any]:
         p = self.product_row(pid)
         try:
@@ -602,7 +655,7 @@ class Shop:
             if n:
                 self.log(a, "product.uncollect", p["name"], {"product": p["id"], "collection": c["name"]},
                          {"op": "link", "id": p["id"], "collection": c["id"]})
-        self.bus.publish({"type": "product", "id": p["id"], "collections": [c["id"]]})
+        self.publish({"type": "product", "id": p["id"], "collections": [c["id"]]})
         return self.product(p["id"])
 
     # ================================================================== offers
@@ -690,24 +743,26 @@ class Shop:
             self.db.x("UPDATE products SET updated_at=? WHERE id=?", (time.time(), p["id"]))
         if ask_id:
             self._renew(ask_id)
-        self.bus.publish({"type": "product", "id": p["id"]})
+        self.publish({"type": "product", "id": p["id"]})
         return {"product": self.product(p["id"]), "offer": res["id"], "new": res["new"], "warning": warning}
 
+    @together
     def update_offer(self, a: Actor, oid: Any, **fields: Any) -> dict[str, Any]:
         row = self.offer_row(oid)
         o = {"url": row["url"], **{k: v for k, v in fields.items() if v is not None}}
         if "url" in fields and fields["url"] and fetcher.clean_url(fields["url"]) != row["url"]:
             raise Invalid("To change the link, add a new offer and remove this one.")
         self._upsert_offer(a, row["product_id"], o)
-        self.bus.publish({"type": "product", "id": row["product_id"]})
+        self.publish({"type": "product", "id": row["product_id"]})
         return self.product(row["product_id"])
 
+    @together
     def remove_offer(self, a: Actor, oid: Any) -> dict[str, Any]:
         row = self.offer_row(oid)
         self.db.x("UPDATE offers SET trashed_at=? WHERE id=?", (time.time(), row["id"]))
         self.log(a, "offer.remove", f"{row['seller']}: {self._pname(row['product_id'])}",
                  {"product": row["product_id"], "offer": row["id"]}, {"op": "restore", "table": "offers", "id": row["id"]})
-        self.bus.publish({"type": "product", "id": row["product_id"]})
+        self.publish({"type": "product", "id": row["product_id"]})
         return self.product(row["product_id"])
 
     def check_offer(self, a: Actor, oid: Any) -> dict[str, Any]:
@@ -718,7 +773,7 @@ class Shop:
             got = self.read_link(row["url"])
         except Invalid as e:
             self.db.x("UPDATE offers SET check_error=?, auto_checked_at=? WHERE id=?", (e.detail[:200], t, row["id"]))
-            self.bus.publish({"type": "product", "id": row["product_id"]})
+            self.publish({"type": "product", "id": row["product_id"]})
             return {"ok": False, "error": e.detail, "product": self.product(row["product_id"])}
         price = got.get("price")
         sets = {"auto_checked_at": t, "check_error": "" if price else "The page didn't show a price."}
@@ -728,12 +783,13 @@ class Shop:
                 sets["mrp"] = got["mrp"]
         if got.get("in_stock") is not None:
             sets["in_stock"] = got["in_stock"]
-        self.db.x(f"UPDATE offers SET {', '.join(k + '=?' for k in sets)} WHERE id=?", (*sets.values(), row["id"]))
-        self._record(row["id"], price, "SmartShop", t)
-        if price and row["price"] and price != row["price"]:
-            self.log(a, "offer.price", f"{row['seller']}: {self._pname(row['product_id'])}",
-                     {"product": row["product_id"], "offer": row["id"], "from": row["price"], "to": price})
-        self.bus.publish({"type": "product", "id": row["product_id"]})
+        with self.db.tx():
+            self.db.x(f"UPDATE offers SET {', '.join(k + '=?' for k in sets)} WHERE id=?", (*sets.values(), row["id"]))
+            self._record(row["id"], price, "SmartShop", t)
+            if price and row["price"] and price != row["price"]:
+                self.log(a, "offer.price", f"{row['seller']}: {self._pname(row['product_id'])}",
+                         {"product": row["product_id"], "offer": row["id"], "from": row["price"], "to": price})
+        self.publish({"type": "product", "id": row["product_id"]})
         return {"ok": bool(price), "price": price, "error": sets["check_error"], "product": self.product(row["product_id"])}
 
     def due_offers(self, hours: float, limit: int = 6) -> list[int]:
@@ -767,19 +823,25 @@ class Shop:
                "status": r["status"], "worker": r["worker"], "notes": jload(r["notes"], []), "summary": r["summary"],
                "created_by": r["created_by"], "created_at": iso(r["created_at"]), "started_at": iso(r["started_at"]),
                "finished_at": iso(r["finished_at"]),
+               "updated_at": iso(max(r[k] or 0 for k in ("updated_at", "started_at", "finished_at", "created_at"))),
                "products": self.db.val("SELECT COUNT(*) FROM products WHERE ask_id=? AND trashed_at IS NULL", (r["id"],), 0)}
         if products:
             out["items"] = self.products_out(self.db.q(
                 "SELECT * FROM products WHERE ask_id=? AND trashed_at IS NULL ORDER BY created_at", (r["id"],)))
         return out
 
-    def asks(self, status: str = "", limit: int = 50) -> list[dict[str, Any]]:
+    def asks(self, status: str = "", limit: int = 50, start: str | None = None, end: str | None = None,
+             by: str = "") -> list[dict[str, Any]]:
+        where, args = timewords.within(start, end, by, self.tz, updated=ASK_UPDATED)
         if status == "open":
-            rows = self.db.q("SELECT * FROM asks WHERE status IN ('queued','working') ORDER BY id DESC LIMIT ?", (limit,))
-        else:
-            rows = self.db.q("SELECT * FROM asks WHERE (?='' OR status=?) ORDER BY id DESC LIMIT ?", (status, status, limit))
+            where.append("status IN ('queued','working')")
+        elif status:
+            where, args = [*where, "status=?"], [*args, status]
+        rows = self.db.q(f"SELECT * FROM asks {'WHERE ' + ' AND '.join(where) if where else ''} ORDER BY id DESC LIMIT ?",
+                         (*args, limit))
         return [self.ask_out(r) for r in rows]
 
+    @together
     def create_ask(self, a: Actor, prompt: str, collection: Any = None, budget: Any = None,
                    agent: str = "") -> dict[str, Any]:
         prompt = str(prompt or "").strip()[:4000]
@@ -791,12 +853,15 @@ class Shop:
                 cid = self.collection_row(collection)["id"]
             except NotFound:
                 cid = self.create_collection(a, str(collection))[0]["id"]
-        aid = self.db.x("INSERT INTO asks(prompt,collection_id,budget,agent,created_by,created_at) VALUES(?,?,?,?,?,?)",
-                        (prompt, cid, _price(budget, "budget"), _clip(agent, 30).lower(), a.who[:80], time.time())).lastrowid
+        t = time.time()
+        aid = self.db.x("INSERT INTO asks(prompt,collection_id,budget,agent,created_by,created_at,updated_at) "
+                        "VALUES(?,?,?,?,?,?,?)", (prompt, cid, _price(budget, "budget"), _clip(agent, 30).lower(),
+                                                  a.who[:80], t, t)).lastrowid
         self.log(a, "ask.create", _clip(prompt, 120), {"ask": aid})
-        self.bus.publish({"type": "ask", "id": aid, "status": "queued"})
+        self.publish({"type": "ask", "id": aid, "status": "queued"})
         return self.ask_out(self.ask_row(aid))
 
+    @together
     def claim_ask(self, a: Actor, worker: str, agent: str = "", ask_id: int | None = None) -> dict[str, Any] | None:
         """Give the oldest waiting ask (that wants this agent or any agent) to a worker, with a lease."""
         self.sweep_asks()
@@ -814,7 +879,7 @@ class Shop:
                       (_clip(worker, 80) or a.who[:80], t + self.lease, t, row["id"]))
         self._note(row["id"], f"Picked up by {_clip(worker, 80) or a.who}.")
         self.log(a, "ask.claim", _clip(row["prompt"], 120), {"ask": row["id"], "worker": worker})
-        self.bus.publish({"type": "ask", "id": row["id"], "status": "working"})
+        self.publish({"type": "ask", "id": row["id"], "status": "working"})
         return self.ask_out(self.ask_row(row["id"]), products=True)
 
     def _ask_for_write(self, aid: Any) -> dict[str, Any]:
@@ -830,36 +895,44 @@ class Shop:
         r = self.ask_row(aid)
         notes = jload(r["notes"], [])
         notes.append({"at": iso(time.time()), "text": _clip(text, 500)})
-        self.db.x("UPDATE asks SET notes=? WHERE id=?", (jdump(notes[-200:]), aid))
+        self.db.x("UPDATE asks SET notes=?, updated_at=? WHERE id=?", (jdump(notes[-200:]), time.time(), aid))
 
+    @together
     def ask_note(self, a: Actor, aid: Any, text: str) -> dict[str, Any]:
         r = self._ask_for_write(aid)
         if not _clip(text, 500):
             raise Invalid("The note is empty.")
         self._note(r["id"], text)
         self._renew(r["id"])
-        self.bus.publish({"type": "ask", "id": r["id"], "status": r["status"]})
+        self.publish({"type": "ask", "id": r["id"], "status": r["status"]})
         return {"ok": True, "status": r["status"]}
 
+    @together
     def finish_ask(self, a: Actor, aid: Any, summary: str, failed: bool = False) -> dict[str, Any]:
         r = self._ask_for_write(aid)
         if r["status"] in ("done", "failed"):
             return self.ask_out(r)
         status = "failed" if failed else "done"
-        self.db.x("UPDATE asks SET status=?, summary=?, finished_at=?, lease_until=NULL, worker=COALESCE(NULLIF(worker,''),?) "
-                  "WHERE id=?", (status, str(summary or "")[:4000], time.time(), a.who[:80], r["id"]))
+        t = time.time()
+        self.db.x("UPDATE asks SET status=?, summary=?, finished_at=?, updated_at=?, lease_until=NULL, "
+                  "worker=COALESCE(NULLIF(worker,''),?) WHERE id=?",
+                  (status, str(summary or "")[:4000], t, t, a.who[:80], r["id"]))
         self.log(a, f"ask.{status}", _clip(r["prompt"], 120), {"ask": r["id"]})
-        self.bus.publish({"type": "ask", "id": r["id"], "status": status})
+        self.publish({"type": "ask", "id": r["id"], "status": status})
         return self.ask_out(self.ask_row(r["id"]))
 
+    @together
     def cancel_ask(self, a: Actor, aid: Any) -> dict[str, Any]:
         r = self.ask_row(aid)
         if r["status"] in ("queued", "working"):
-            self.db.x("UPDATE asks SET status='cancelled', finished_at=?, lease_until=NULL WHERE id=?", (time.time(), r["id"]))
+            t = time.time()
+            self.db.x("UPDATE asks SET status='cancelled', finished_at=?, updated_at=?, lease_until=NULL WHERE id=?",
+                      (t, t, r["id"]))
             self.log(a, "ask.cancel", _clip(r["prompt"], 120), {"ask": r["id"]})
-            self.bus.publish({"type": "ask", "id": r["id"], "status": "cancelled"})
+            self.publish({"type": "ask", "id": r["id"], "status": "cancelled"})
         return self.ask_out(self.ask_row(r["id"]))
 
+    @together
     def retry_ask(self, a: Actor, aid: Any) -> dict[str, Any]:
         r = self.ask_row(aid)
         if r["status"] in ("queued", "working"):
@@ -868,15 +941,16 @@ class Shop:
                   "summary='' WHERE id=?", (r["id"],))
         self._note(r["id"], f"Asked again by {a.who}.")
         self.log(a, "ask.retry", _clip(r["prompt"], 120), {"ask": r["id"]})
-        self.bus.publish({"type": "ask", "id": r["id"], "status": "queued"})
+        self.publish({"type": "ask", "id": r["id"], "status": "queued"})
         return self.ask_out(self.ask_row(r["id"]))
 
+    @together
     def sweep_asks(self) -> int:
         n = 0
         for r in self.db.q("SELECT id, worker FROM asks WHERE status='working' AND lease_until < ?", (time.time(),)):
             self.db.x("UPDATE asks SET status='queued', worker='', lease_until=NULL WHERE id=?", (r["id"],))
             self._note(r["id"], f"{r['worker'] or 'The agent'} went quiet, so the ask went back to the queue.")
-            self.bus.publish({"type": "ask", "id": r["id"], "status": "queued"})
+            self.publish({"type": "ask", "id": r["id"], "status": "queued"})
             n += 1
         return n
 
@@ -940,10 +1014,13 @@ class Shop:
                 f"SELECT * FROM products WHERE id IN ({','.join('?' * len(live)) or 'NULL'})", live)) if p["image"]][:4]
         return out
 
-    def comparisons(self) -> list[dict[str, Any]]:
+    def comparisons(self, start: str | None = None, end: str | None = None, by: str = "") -> list[dict[str, Any]]:
+        where, args = timewords.within(start, end, by, self.tz)
         return [self.comparison_out(r) for r in
-                self.db.q("SELECT * FROM comparisons WHERE trashed_at IS NULL ORDER BY updated_at DESC")]
+                self.db.q(f"SELECT * FROM comparisons WHERE {' AND '.join(['trashed_at IS NULL', *where])} "
+                          "ORDER BY updated_at DESC", args)]
 
+    @together
     def create_comparison(self, a: Actor, name: str, products: list[Any], collection: Any = None,
                           verdict: str = "") -> dict[str, Any]:
         ids = self._pids(products)
@@ -955,9 +1032,10 @@ class Shop:
                         (name, cid, jdump(ids), str(verdict or "")[:6000], a.who[:80] if verdict else "",
                          t if verdict else None, a.who[:80], t, t)).lastrowid
         self.log(a, "comparison.create", name, {"comparison": rid}, {"op": "trash", "table": "comparisons", "id": rid})
-        self.bus.publish({"type": "comparison", "id": rid})
+        self.publish({"type": "comparison", "id": rid})
         return self.comparison_out(self.comparison_row(rid), view=True)
 
+    @together
     def update_comparison(self, a: Actor, ref: Any, name: str | None = None, products: list[Any] | None = None,
                           verdict: str | None = None) -> dict[str, Any]:
         r = self.comparison_row(ref)
@@ -974,15 +1052,16 @@ class Shop:
             self.db.x(f"UPDATE comparisons SET {', '.join(k + '=?' for k in sets)} WHERE id=?", (*sets.values(), r["id"]))
             self.log(a, "comparison.update", sets.get("name", r["name"]), {"comparison": r["id"], "fields": list(old)},
                      {"op": "set", "table": "comparisons", "id": r["id"], "fields": old})
-            self.bus.publish({"type": "comparison", "id": r["id"]})
+            self.publish({"type": "comparison", "id": r["id"]})
         return self.comparison_out(self.comparison_row(r["id"]), view=True)
 
+    @together
     def trash_comparison(self, a: Actor, ref: Any) -> dict[str, Any]:
         r = self.comparison_row(ref)
         self.db.x("UPDATE comparisons SET trashed_at=? WHERE id=?", (time.time(), r["id"]))
         self.log(a, "comparison.trash", r["name"], {"comparison": r["id"]},
                  {"op": "restore", "table": "comparisons", "id": r["id"]})
-        self.bus.publish({"type": "comparison", "id": r["id"]})
+        self.publish({"type": "comparison", "id": r["id"]})
         return {"ok": True}
 
     # ================================================================== overview

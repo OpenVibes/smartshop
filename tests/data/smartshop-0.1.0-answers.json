@@ -1,0 +1,3644 @@
+{
+ "rest": {
+  "/overview": {
+   "collections": [
+    {
+     "id": 3,
+     "slug": "desk",
+     "name": "Desk",
+     "description": "",
+     "emoji": "",
+     "budget": null,
+     "products": 1,
+     "basket": 3499.0,
+     "priced": 1,
+     "status": {
+      "idea": 0,
+      "shortlist": 1,
+      "bought": 0,
+      "skip": 0
+     },
+     "covers": [],
+     "asks_working": 0,
+     "asks_waiting": 0,
+     "created_at": "2026-12-01T05:30:00Z",
+     "updated_at": "2026-12-01T07:50:00Z"
+    },
+    {
+     "id": 1,
+     "slug": "home-server",
+     "name": "Home Server",
+     "description": "",
+     "emoji": "🖥️",
+     "budget": 5000.0,
+     "products": 2,
+     "basket": 5498.0,
+     "priced": 2,
+     "status": {
+      "idea": 1,
+      "shortlist": 1,
+      "bought": 0,
+      "skip": 0
+     },
+     "covers": [],
+     "asks_working": 0,
+     "asks_waiting": 0,
+     "created_at": "2026-12-01T04:20:00Z",
+     "updated_at": "2026-12-01T05:20:00Z"
+    }
+   ],
+   "asks": [
+    {
+     "id": 3,
+     "prompt": "A dock for the desk",
+     "collection": null,
+     "budget": null,
+     "agent": "codex",
+     "status": "queued",
+     "worker": "",
+     "notes": [],
+     "summary": "",
+     "created_by": "Sam",
+     "created_at": "2026-12-01T08:30:00Z",
+     "started_at": null,
+     "finished_at": null,
+     "products": 0
+    }
+   ],
+   "recent_asks": [
+    {
+     "id": 3,
+     "prompt": "A dock for the desk",
+     "collection": null,
+     "budget": null,
+     "agent": "codex",
+     "status": "queued",
+     "worker": "",
+     "notes": [],
+     "summary": "",
+     "created_by": "Sam",
+     "created_at": "2026-12-01T08:30:00Z",
+     "started_at": null,
+     "finished_at": null,
+     "products": 0
+    },
+    {
+     "id": 2,
+     "prompt": "A quiet fan",
+     "collection": null,
+     "budget": null,
+     "agent": "",
+     "status": "cancelled",
+     "worker": "",
+     "notes": [],
+     "summary": "",
+     "created_by": "Sam",
+     "created_at": "2026-12-01T08:10:00Z",
+     "started_at": null,
+     "finished_at": "2026-12-01T08:20:00Z",
+     "products": 0
+    },
+    {
+     "id": 1,
+     "prompt": "Find a small UPS",
+     "collection": {
+      "id": 1,
+      "slug": "home-server",
+      "name": "Home Server",
+      "emoji": "🖥️"
+     },
+     "budget": 5000.0,
+     "agent": "",
+     "status": "done",
+     "worker": "Desk agent",
+     "notes": [
+      {
+       "at": "2026-12-01T04:50:00Z",
+       "text": "Picked up by Desk agent."
+      }
+     ],
+     "summary": "One UPS.",
+     "created_by": "Sam",
+     "created_at": "2026-12-01T04:40:00Z",
+     "started_at": "2026-12-01T04:50:00Z",
+     "finished_at": "2026-12-01T05:10:00Z",
+     "products": 1
+    }
+   ],
+   "drops": [
+    {
+     "id": 1,
+     "name": "UPS 650",
+     "brand": "",
+     "category": "",
+     "summary": "",
+     "why": "",
+     "notes": "for the shelf",
+     "specs": [
+      [
+       "Power",
+       "650 VA"
+      ]
+     ],
+     "pros": [],
+     "cons": [],
+     "rating": null,
+     "rating_count": null,
+     "image": null,
+     "image_source": "",
+     "target_price": null,
+     "status": "shortlist",
+     "favorite": false,
+     "added_by": "Desk agent",
+     "added_via": "mcp",
+     "created_at": "2026-12-01T05:00:00Z",
+     "updated_at": "2026-12-01T05:50:00Z",
+     "collections": [
+      {
+       "id": 3,
+       "slug": "desk",
+       "name": "Desk",
+       "emoji": ""
+      },
+      {
+       "id": 1,
+       "slug": "home-server",
+       "name": "Home Server",
+       "emoji": "🖥️"
+      }
+     ],
+     "offers": [
+      {
+       "id": 2,
+       "seller": "B",
+       "domain": "b.example",
+       "url": "https://b.example/u",
+       "price": 3499.0,
+       "mrp": null,
+       "currency": "INR",
+       "in_stock": null,
+       "delivery": "",
+       "note": "",
+       "checked_at": "2026-12-01T06:00:00Z",
+       "checked_by": "Sam",
+       "check_error": "",
+       "previous_price": 3799.0,
+       "low": 3499.0,
+       "high": 3799.0
+      },
+      {
+       "id": 4,
+       "seller": "C",
+       "domain": "c.example",
+       "url": "https://c.example/u",
+       "price": 3700.0,
+       "mrp": null,
+       "currency": "INR",
+       "in_stock": null,
+       "delivery": "",
+       "note": "",
+       "checked_at": "2026-12-01T05:30:00Z",
+       "checked_by": "Script",
+       "check_error": "",
+       "previous_price": null,
+       "low": 3700.0,
+       "high": 3700.0
+      },
+      {
+       "id": 1,
+       "seller": "A",
+       "domain": "a.example",
+       "url": "https://a.example/u",
+       "price": 3999.0,
+       "mrp": null,
+       "currency": "INR",
+       "in_stock": null,
+       "delivery": "",
+       "note": "",
+       "checked_at": "2026-12-01T05:00:00Z",
+       "checked_by": "Desk agent",
+       "check_error": "",
+       "previous_price": null,
+       "low": 3999.0,
+       "high": 3999.0
+      }
+     ],
+     "best": {
+      "price": 3499.0,
+      "seller": "B",
+      "offer": 2,
+      "currency": "INR"
+     },
+     "stores": 3,
+     "spread": 500.0,
+     "deal": false,
+     "ask": {
+      "id": 1,
+      "prompt": "Find a small UPS",
+      "worker": "Desk agent"
+     }
+    },
+    {
+     "id": 2,
+     "name": "Switch 8",
+     "brand": "",
+     "category": "",
+     "summary": "",
+     "why": "",
+     "notes": "",
+     "specs": [
+      [
+       "Ports",
+       "8"
+      ]
+     ],
+     "pros": [],
+     "cons": [],
+     "rating": null,
+     "rating_count": null,
+     "image": null,
+     "image_source": "",
+     "target_price": null,
+     "status": "idea",
+     "favorite": false,
+     "added_by": "Desk agent",
+     "added_via": "mcp",
+     "created_at": "2026-12-01T05:20:00Z",
+     "updated_at": "2026-12-01T06:10:00Z",
+     "collections": [
+      {
+       "id": 1,
+       "slug": "home-server",
+       "name": "Home Server",
+       "emoji": "🖥️"
+      }
+     ],
+     "offers": [
+      {
+       "id": 3,
+       "seller": "A",
+       "domain": "a.example",
+       "url": "https://a.example/s",
+       "price": 1999.0,
+       "mrp": null,
+       "currency": "INR",
+       "in_stock": null,
+       "delivery": "",
+       "note": "",
+       "checked_at": "2026-12-01T06:10:00Z",
+       "checked_by": "SmartShop",
+       "check_error": "",
+       "previous_price": 2149.0,
+       "low": 1999.0,
+       "high": 2149.0
+      }
+     ],
+     "best": {
+      "price": 1999.0,
+      "seller": "A",
+      "offer": 3,
+      "currency": "INR"
+     },
+     "stores": 1,
+     "spread": 0,
+     "deal": false,
+     "ask": null
+    }
+   ],
+   "deals": [],
+   "counts": {
+    "products": 3,
+    "offers": 4,
+    "stores": 3,
+    "comparisons": 1
+   },
+   "currency": "INR",
+   "runners": []
+  },
+  "/collections": {
+   "collections": [
+    {
+     "id": 3,
+     "slug": "desk",
+     "name": "Desk",
+     "description": "",
+     "emoji": "",
+     "budget": null,
+     "products": 1,
+     "basket": 3499.0,
+     "priced": 1,
+     "status": {
+      "idea": 0,
+      "shortlist": 1,
+      "bought": 0,
+      "skip": 0
+     },
+     "covers": [],
+     "asks_working": 0,
+     "asks_waiting": 0,
+     "created_at": "2026-12-01T05:30:00Z",
+     "updated_at": "2026-12-01T07:50:00Z"
+    },
+    {
+     "id": 1,
+     "slug": "home-server",
+     "name": "Home Server",
+     "description": "",
+     "emoji": "🖥️",
+     "budget": 5000.0,
+     "products": 2,
+     "basket": 5498.0,
+     "priced": 2,
+     "status": {
+      "idea": 1,
+      "shortlist": 1,
+      "bought": 0,
+      "skip": 0
+     },
+     "covers": [],
+     "asks_working": 0,
+     "asks_waiting": 0,
+     "created_at": "2026-12-01T04:20:00Z",
+     "updated_at": "2026-12-01T05:20:00Z"
+    }
+   ]
+  },
+  "/collections/home-server": {
+   "collection": {
+    "id": 1,
+    "slug": "home-server",
+    "name": "Home Server",
+    "description": "",
+    "emoji": "🖥️",
+    "budget": 5000.0,
+    "products": 2,
+    "basket": 5498.0,
+    "priced": 2,
+    "status": {
+     "idea": 1,
+     "shortlist": 1,
+     "bought": 0,
+     "skip": 0
+    },
+    "covers": [],
+    "asks_working": 0,
+    "asks_waiting": 0,
+    "created_at": "2026-12-01T04:20:00Z",
+    "updated_at": "2026-12-01T05:20:00Z"
+   },
+   "products": [
+    {
+     "id": 2,
+     "name": "Switch 8",
+     "brand": "",
+     "category": "",
+     "summary": "",
+     "why": "",
+     "notes": "",
+     "specs": [
+      [
+       "Ports",
+       "8"
+      ]
+     ],
+     "pros": [],
+     "cons": [],
+     "rating": null,
+     "rating_count": null,
+     "image": null,
+     "image_source": "",
+     "target_price": null,
+     "status": "idea",
+     "favorite": false,
+     "added_by": "Desk agent",
+     "added_via": "mcp",
+     "created_at": "2026-12-01T05:20:00Z",
+     "updated_at": "2026-12-01T06:10:00Z",
+     "collections": [
+      {
+       "id": 1,
+       "slug": "home-server",
+       "name": "Home Server",
+       "emoji": "🖥️"
+      }
+     ],
+     "offers": [
+      {
+       "id": 3,
+       "seller": "A",
+       "domain": "a.example",
+       "url": "https://a.example/s",
+       "price": 1999.0,
+       "mrp": null,
+       "currency": "INR",
+       "in_stock": null,
+       "delivery": "",
+       "note": "",
+       "checked_at": "2026-12-01T06:10:00Z",
+       "checked_by": "SmartShop",
+       "check_error": "",
+       "previous_price": 2149.0,
+       "low": 1999.0,
+       "high": 2149.0
+      }
+     ],
+     "best": {
+      "price": 1999.0,
+      "seller": "A",
+      "offer": 3,
+      "currency": "INR"
+     },
+     "stores": 1,
+     "spread": 0,
+     "deal": false,
+     "ask": null
+    },
+    {
+     "id": 1,
+     "name": "UPS 650",
+     "brand": "",
+     "category": "",
+     "summary": "",
+     "why": "",
+     "notes": "for the shelf",
+     "specs": [
+      [
+       "Power",
+       "650 VA"
+      ]
+     ],
+     "pros": [],
+     "cons": [],
+     "rating": null,
+     "rating_count": null,
+     "image": null,
+     "image_source": "",
+     "target_price": null,
+     "status": "shortlist",
+     "favorite": false,
+     "added_by": "Desk agent",
+     "added_via": "mcp",
+     "created_at": "2026-12-01T05:00:00Z",
+     "updated_at": "2026-12-01T05:50:00Z",
+     "collections": [
+      {
+       "id": 3,
+       "slug": "desk",
+       "name": "Desk",
+       "emoji": ""
+      },
+      {
+       "id": 1,
+       "slug": "home-server",
+       "name": "Home Server",
+       "emoji": "🖥️"
+      }
+     ],
+     "offers": [
+      {
+       "id": 2,
+       "seller": "B",
+       "domain": "b.example",
+       "url": "https://b.example/u",
+       "price": 3499.0,
+       "mrp": null,
+       "currency": "INR",
+       "in_stock": null,
+       "delivery": "",
+       "note": "",
+       "checked_at": "2026-12-01T06:00:00Z",
+       "checked_by": "Sam",
+       "check_error": "",
+       "previous_price": 3799.0,
+       "low": 3499.0,
+       "high": 3799.0
+      },
+      {
+       "id": 4,
+       "seller": "C",
+       "domain": "c.example",
+       "url": "https://c.example/u",
+       "price": 3700.0,
+       "mrp": null,
+       "currency": "INR",
+       "in_stock": null,
+       "delivery": "",
+       "note": "",
+       "checked_at": "2026-12-01T05:30:00Z",
+       "checked_by": "Script",
+       "check_error": "",
+       "previous_price": null,
+       "low": 3700.0,
+       "high": 3700.0
+      },
+      {
+       "id": 1,
+       "seller": "A",
+       "domain": "a.example",
+       "url": "https://a.example/u",
+       "price": 3999.0,
+       "mrp": null,
+       "currency": "INR",
+       "in_stock": null,
+       "delivery": "",
+       "note": "",
+       "checked_at": "2026-12-01T05:00:00Z",
+       "checked_by": "Desk agent",
+       "check_error": "",
+       "previous_price": null,
+       "low": 3999.0,
+       "high": 3999.0
+      }
+     ],
+     "best": {
+      "price": 3499.0,
+      "seller": "B",
+      "offer": 2,
+      "currency": "INR"
+     },
+     "stores": 3,
+     "spread": 500.0,
+     "deal": false,
+     "ask": {
+      "id": 1,
+      "prompt": "Find a small UPS",
+      "worker": "Desk agent"
+     }
+    }
+   ],
+   "asks": [
+    {
+     "id": 1,
+     "prompt": "Find a small UPS",
+     "collection": {
+      "id": 1,
+      "slug": "home-server",
+      "name": "Home Server",
+      "emoji": "🖥️"
+     },
+     "budget": 5000.0,
+     "agent": "",
+     "status": "done",
+     "worker": "Desk agent",
+     "notes": [
+      {
+       "at": "2026-12-01T04:50:00Z",
+       "text": "Picked up by Desk agent."
+      }
+     ],
+     "summary": "One UPS.",
+     "created_by": "Sam",
+     "created_at": "2026-12-01T04:40:00Z",
+     "started_at": "2026-12-01T04:50:00Z",
+     "finished_at": "2026-12-01T05:10:00Z",
+     "products": 1
+    }
+   ]
+  },
+  "/collections/home-server?sort=price": {
+   "collection": {
+    "id": 1,
+    "slug": "home-server",
+    "name": "Home Server",
+    "description": "",
+    "emoji": "🖥️",
+    "budget": 5000.0,
+    "products": 2,
+    "basket": 5498.0,
+    "priced": 2,
+    "status": {
+     "idea": 1,
+     "shortlist": 1,
+     "bought": 0,
+     "skip": 0
+    },
+    "covers": [],
+    "asks_working": 0,
+    "asks_waiting": 0,
+    "created_at": "2026-12-01T04:20:00Z",
+    "updated_at": "2026-12-01T05:20:00Z"
+   },
+   "products": [
+    {
+     "id": 2,
+     "name": "Switch 8",
+     "brand": "",
+     "category": "",
+     "summary": "",
+     "why": "",
+     "notes": "",
+     "specs": [
+      [
+       "Ports",
+       "8"
+      ]
+     ],
+     "pros": [],
+     "cons": [],
+     "rating": null,
+     "rating_count": null,
+     "image": null,
+     "image_source": "",
+     "target_price": null,
+     "status": "idea",
+     "favorite": false,
+     "added_by": "Desk agent",
+     "added_via": "mcp",
+     "created_at": "2026-12-01T05:20:00Z",
+     "updated_at": "2026-12-01T06:10:00Z",
+     "collections": [
+      {
+       "id": 1,
+       "slug": "home-server",
+       "name": "Home Server",
+       "emoji": "🖥️"
+      }
+     ],
+     "offers": [
+      {
+       "id": 3,
+       "seller": "A",
+       "domain": "a.example",
+       "url": "https://a.example/s",
+       "price": 1999.0,
+       "mrp": null,
+       "currency": "INR",
+       "in_stock": null,
+       "delivery": "",
+       "note": "",
+       "checked_at": "2026-12-01T06:10:00Z",
+       "checked_by": "SmartShop",
+       "check_error": "",
+       "previous_price": 2149.0,
+       "low": 1999.0,
+       "high": 2149.0
+      }
+     ],
+     "best": {
+      "price": 1999.0,
+      "seller": "A",
+      "offer": 3,
+      "currency": "INR"
+     },
+     "stores": 1,
+     "spread": 0,
+     "deal": false,
+     "ask": null
+    },
+    {
+     "id": 1,
+     "name": "UPS 650",
+     "brand": "",
+     "category": "",
+     "summary": "",
+     "why": "",
+     "notes": "for the shelf",
+     "specs": [
+      [
+       "Power",
+       "650 VA"
+      ]
+     ],
+     "pros": [],
+     "cons": [],
+     "rating": null,
+     "rating_count": null,
+     "image": null,
+     "image_source": "",
+     "target_price": null,
+     "status": "shortlist",
+     "favorite": false,
+     "added_by": "Desk agent",
+     "added_via": "mcp",
+     "created_at": "2026-12-01T05:00:00Z",
+     "updated_at": "2026-12-01T05:50:00Z",
+     "collections": [
+      {
+       "id": 3,
+       "slug": "desk",
+       "name": "Desk",
+       "emoji": ""
+      },
+      {
+       "id": 1,
+       "slug": "home-server",
+       "name": "Home Server",
+       "emoji": "🖥️"
+      }
+     ],
+     "offers": [
+      {
+       "id": 2,
+       "seller": "B",
+       "domain": "b.example",
+       "url": "https://b.example/u",
+       "price": 3499.0,
+       "mrp": null,
+       "currency": "INR",
+       "in_stock": null,
+       "delivery": "",
+       "note": "",
+       "checked_at": "2026-12-01T06:00:00Z",
+       "checked_by": "Sam",
+       "check_error": "",
+       "previous_price": 3799.0,
+       "low": 3499.0,
+       "high": 3799.0
+      },
+      {
+       "id": 4,
+       "seller": "C",
+       "domain": "c.example",
+       "url": "https://c.example/u",
+       "price": 3700.0,
+       "mrp": null,
+       "currency": "INR",
+       "in_stock": null,
+       "delivery": "",
+       "note": "",
+       "checked_at": "2026-12-01T05:30:00Z",
+       "checked_by": "Script",
+       "check_error": "",
+       "previous_price": null,
+       "low": 3700.0,
+       "high": 3700.0
+      },
+      {
+       "id": 1,
+       "seller": "A",
+       "domain": "a.example",
+       "url": "https://a.example/u",
+       "price": 3999.0,
+       "mrp": null,
+       "currency": "INR",
+       "in_stock": null,
+       "delivery": "",
+       "note": "",
+       "checked_at": "2026-12-01T05:00:00Z",
+       "checked_by": "Desk agent",
+       "check_error": "",
+       "previous_price": null,
+       "low": 3999.0,
+       "high": 3999.0
+      }
+     ],
+     "best": {
+      "price": 3499.0,
+      "seller": "B",
+      "offer": 2,
+      "currency": "INR"
+     },
+     "stores": 3,
+     "spread": 500.0,
+     "deal": false,
+     "ask": {
+      "id": 1,
+      "prompt": "Find a small UPS",
+      "worker": "Desk agent"
+     }
+    }
+   ],
+   "asks": [
+    {
+     "id": 1,
+     "prompt": "Find a small UPS",
+     "collection": {
+      "id": 1,
+      "slug": "home-server",
+      "name": "Home Server",
+      "emoji": "🖥️"
+     },
+     "budget": 5000.0,
+     "agent": "",
+     "status": "done",
+     "worker": "Desk agent",
+     "notes": [
+      {
+       "at": "2026-12-01T04:50:00Z",
+       "text": "Picked up by Desk agent."
+      }
+     ],
+     "summary": "One UPS.",
+     "created_by": "Sam",
+     "created_at": "2026-12-01T04:40:00Z",
+     "started_at": "2026-12-01T04:50:00Z",
+     "finished_at": "2026-12-01T05:10:00Z",
+     "products": 1
+    }
+   ]
+  },
+  "/products": {
+   "products": [
+    {
+     "id": 4,
+     "name": "Kept lamp",
+     "brand": "",
+     "category": "",
+     "summary": "",
+     "why": "",
+     "notes": "",
+     "specs": [],
+     "pros": [],
+     "cons": [],
+     "rating": null,
+     "rating_count": null,
+     "image": null,
+     "image_source": "",
+     "target_price": null,
+     "status": "idea",
+     "favorite": false,
+     "added_by": "Sam",
+     "added_via": "web",
+     "created_at": "2026-12-01T06:50:00Z",
+     "updated_at": "2026-12-01T06:50:00Z",
+     "collections": [],
+     "offers": [],
+     "best": null,
+     "stores": 0,
+     "spread": 0,
+     "deal": false,
+     "ask": null
+    },
+    {
+     "id": 2,
+     "name": "Switch 8",
+     "brand": "",
+     "category": "",
+     "summary": "",
+     "why": "",
+     "notes": "",
+     "specs": [
+      [
+       "Ports",
+       "8"
+      ]
+     ],
+     "pros": [],
+     "cons": [],
+     "rating": null,
+     "rating_count": null,
+     "image": null,
+     "image_source": "",
+     "target_price": null,
+     "status": "idea",
+     "favorite": false,
+     "added_by": "Desk agent",
+     "added_via": "mcp",
+     "created_at": "2026-12-01T05:20:00Z",
+     "updated_at": "2026-12-01T06:10:00Z",
+     "collections": [
+      {
+       "id": 1,
+       "slug": "home-server",
+       "name": "Home Server",
+       "emoji": "🖥️"
+      }
+     ],
+     "offers": [
+      {
+       "id": 3,
+       "seller": "A",
+       "domain": "a.example",
+       "url": "https://a.example/s",
+       "price": 1999.0,
+       "mrp": null,
+       "currency": "INR",
+       "in_stock": null,
+       "delivery": "",
+       "note": "",
+       "checked_at": "2026-12-01T06:10:00Z",
+       "checked_by": "SmartShop",
+       "check_error": "",
+       "previous_price": 2149.0,
+       "low": 1999.0,
+       "high": 2149.0
+      }
+     ],
+     "best": {
+      "price": 1999.0,
+      "seller": "A",
+      "offer": 3,
+      "currency": "INR"
+     },
+     "stores": 1,
+     "spread": 0,
+     "deal": false,
+     "ask": null
+    },
+    {
+     "id": 1,
+     "name": "UPS 650",
+     "brand": "",
+     "category": "",
+     "summary": "",
+     "why": "",
+     "notes": "for the shelf",
+     "specs": [
+      [
+       "Power",
+       "650 VA"
+      ]
+     ],
+     "pros": [],
+     "cons": [],
+     "rating": null,
+     "rating_count": null,
+     "image": null,
+     "image_source": "",
+     "target_price": null,
+     "status": "shortlist",
+     "favorite": false,
+     "added_by": "Desk agent",
+     "added_via": "mcp",
+     "created_at": "2026-12-01T05:00:00Z",
+     "updated_at": "2026-12-01T05:50:00Z",
+     "collections": [
+      {
+       "id": 3,
+       "slug": "desk",
+       "name": "Desk",
+       "emoji": ""
+      },
+      {
+       "id": 1,
+       "slug": "home-server",
+       "name": "Home Server",
+       "emoji": "🖥️"
+      }
+     ],
+     "offers": [
+      {
+       "id": 2,
+       "seller": "B",
+       "domain": "b.example",
+       "url": "https://b.example/u",
+       "price": 3499.0,
+       "mrp": null,
+       "currency": "INR",
+       "in_stock": null,
+       "delivery": "",
+       "note": "",
+       "checked_at": "2026-12-01T06:00:00Z",
+       "checked_by": "Sam",
+       "check_error": "",
+       "previous_price": 3799.0,
+       "low": 3499.0,
+       "high": 3799.0
+      },
+      {
+       "id": 4,
+       "seller": "C",
+       "domain": "c.example",
+       "url": "https://c.example/u",
+       "price": 3700.0,
+       "mrp": null,
+       "currency": "INR",
+       "in_stock": null,
+       "delivery": "",
+       "note": "",
+       "checked_at": "2026-12-01T05:30:00Z",
+       "checked_by": "Script",
+       "check_error": "",
+       "previous_price": null,
+       "low": 3700.0,
+       "high": 3700.0
+      },
+      {
+       "id": 1,
+       "seller": "A",
+       "domain": "a.example",
+       "url": "https://a.example/u",
+       "price": 3999.0,
+       "mrp": null,
+       "currency": "INR",
+       "in_stock": null,
+       "delivery": "",
+       "note": "",
+       "checked_at": "2026-12-01T05:00:00Z",
+       "checked_by": "Desk agent",
+       "check_error": "",
+       "previous_price": null,
+       "low": 3999.0,
+       "high": 3999.0
+      }
+     ],
+     "best": {
+      "price": 3499.0,
+      "seller": "B",
+      "offer": 2,
+      "currency": "INR"
+     },
+     "stores": 3,
+     "spread": 500.0,
+     "deal": false,
+     "ask": {
+      "id": 1,
+      "prompt": "Find a small UPS",
+      "worker": "Desk agent"
+     }
+    }
+   ]
+  },
+  "/products?q=ups": {
+   "products": [
+    {
+     "id": 1,
+     "name": "UPS 650",
+     "brand": "",
+     "category": "",
+     "summary": "",
+     "why": "",
+     "notes": "for the shelf",
+     "specs": [
+      [
+       "Power",
+       "650 VA"
+      ]
+     ],
+     "pros": [],
+     "cons": [],
+     "rating": null,
+     "rating_count": null,
+     "image": null,
+     "image_source": "",
+     "target_price": null,
+     "status": "shortlist",
+     "favorite": false,
+     "added_by": "Desk agent",
+     "added_via": "mcp",
+     "created_at": "2026-12-01T05:00:00Z",
+     "updated_at": "2026-12-01T05:50:00Z",
+     "collections": [
+      {
+       "id": 3,
+       "slug": "desk",
+       "name": "Desk",
+       "emoji": ""
+      },
+      {
+       "id": 1,
+       "slug": "home-server",
+       "name": "Home Server",
+       "emoji": "🖥️"
+      }
+     ],
+     "offers": [
+      {
+       "id": 2,
+       "seller": "B",
+       "domain": "b.example",
+       "url": "https://b.example/u",
+       "price": 3499.0,
+       "mrp": null,
+       "currency": "INR",
+       "in_stock": null,
+       "delivery": "",
+       "note": "",
+       "checked_at": "2026-12-01T06:00:00Z",
+       "checked_by": "Sam",
+       "check_error": "",
+       "previous_price": 3799.0,
+       "low": 3499.0,
+       "high": 3799.0
+      },
+      {
+       "id": 4,
+       "seller": "C",
+       "domain": "c.example",
+       "url": "https://c.example/u",
+       "price": 3700.0,
+       "mrp": null,
+       "currency": "INR",
+       "in_stock": null,
+       "delivery": "",
+       "note": "",
+       "checked_at": "2026-12-01T05:30:00Z",
+       "checked_by": "Script",
+       "check_error": "",
+       "previous_price": null,
+       "low": 3700.0,
+       "high": 3700.0
+      },
+      {
+       "id": 1,
+       "seller": "A",
+       "domain": "a.example",
+       "url": "https://a.example/u",
+       "price": 3999.0,
+       "mrp": null,
+       "currency": "INR",
+       "in_stock": null,
+       "delivery": "",
+       "note": "",
+       "checked_at": "2026-12-01T05:00:00Z",
+       "checked_by": "Desk agent",
+       "check_error": "",
+       "previous_price": null,
+       "low": 3999.0,
+       "high": 3999.0
+      }
+     ],
+     "best": {
+      "price": 3499.0,
+      "seller": "B",
+      "offer": 2,
+      "currency": "INR"
+     },
+     "stores": 3,
+     "spread": 500.0,
+     "deal": false,
+     "ask": {
+      "id": 1,
+      "prompt": "Find a small UPS",
+      "worker": "Desk agent"
+     }
+    }
+   ]
+  },
+  "/products?collection=desk": {
+   "products": [
+    {
+     "id": 1,
+     "name": "UPS 650",
+     "brand": "",
+     "category": "",
+     "summary": "",
+     "why": "",
+     "notes": "for the shelf",
+     "specs": [
+      [
+       "Power",
+       "650 VA"
+      ]
+     ],
+     "pros": [],
+     "cons": [],
+     "rating": null,
+     "rating_count": null,
+     "image": null,
+     "image_source": "",
+     "target_price": null,
+     "status": "shortlist",
+     "favorite": false,
+     "added_by": "Desk agent",
+     "added_via": "mcp",
+     "created_at": "2026-12-01T05:00:00Z",
+     "updated_at": "2026-12-01T05:50:00Z",
+     "collections": [
+      {
+       "id": 3,
+       "slug": "desk",
+       "name": "Desk",
+       "emoji": ""
+      },
+      {
+       "id": 1,
+       "slug": "home-server",
+       "name": "Home Server",
+       "emoji": "🖥️"
+      }
+     ],
+     "offers": [
+      {
+       "id": 2,
+       "seller": "B",
+       "domain": "b.example",
+       "url": "https://b.example/u",
+       "price": 3499.0,
+       "mrp": null,
+       "currency": "INR",
+       "in_stock": null,
+       "delivery": "",
+       "note": "",
+       "checked_at": "2026-12-01T06:00:00Z",
+       "checked_by": "Sam",
+       "check_error": "",
+       "previous_price": 3799.0,
+       "low": 3499.0,
+       "high": 3799.0
+      },
+      {
+       "id": 4,
+       "seller": "C",
+       "domain": "c.example",
+       "url": "https://c.example/u",
+       "price": 3700.0,
+       "mrp": null,
+       "currency": "INR",
+       "in_stock": null,
+       "delivery": "",
+       "note": "",
+       "checked_at": "2026-12-01T05:30:00Z",
+       "checked_by": "Script",
+       "check_error": "",
+       "previous_price": null,
+       "low": 3700.0,
+       "high": 3700.0
+      },
+      {
+       "id": 1,
+       "seller": "A",
+       "domain": "a.example",
+       "url": "https://a.example/u",
+       "price": 3999.0,
+       "mrp": null,
+       "currency": "INR",
+       "in_stock": null,
+       "delivery": "",
+       "note": "",
+       "checked_at": "2026-12-01T05:00:00Z",
+       "checked_by": "Desk agent",
+       "check_error": "",
+       "previous_price": null,
+       "low": 3999.0,
+       "high": 3999.0
+      }
+     ],
+     "best": {
+      "price": 3499.0,
+      "seller": "B",
+      "offer": 2,
+      "currency": "INR"
+     },
+     "stores": 3,
+     "spread": 500.0,
+     "deal": false,
+     "ask": {
+      "id": 1,
+      "prompt": "Find a small UPS",
+      "worker": "Desk agent"
+     }
+    }
+   ]
+  },
+  "/products?trashed=true": {
+   "products": [
+    {
+     "id": 3,
+     "name": "Gone lamp",
+     "brand": "",
+     "category": "",
+     "summary": "",
+     "why": "",
+     "notes": "",
+     "specs": [],
+     "pros": [],
+     "cons": [],
+     "rating": null,
+     "rating_count": null,
+     "image": null,
+     "image_source": "",
+     "target_price": null,
+     "status": "idea",
+     "favorite": false,
+     "added_by": "Sam",
+     "added_via": "web",
+     "created_at": "2026-12-01T06:30:00Z",
+     "updated_at": "2026-12-01T06:30:00Z",
+     "collections": [],
+     "offers": [],
+     "best": null,
+     "stores": 0,
+     "spread": 0,
+     "deal": false,
+     "ask": null,
+     "trashed_at": "2026-12-01T06:40:00Z"
+    }
+   ]
+  },
+  "/products?limit=1&status=shortlist": {
+   "products": [
+    {
+     "id": 1,
+     "name": "UPS 650",
+     "brand": "",
+     "category": "",
+     "summary": "",
+     "why": "",
+     "notes": "for the shelf",
+     "specs": [
+      [
+       "Power",
+       "650 VA"
+      ]
+     ],
+     "pros": [],
+     "cons": [],
+     "rating": null,
+     "rating_count": null,
+     "image": null,
+     "image_source": "",
+     "target_price": null,
+     "status": "shortlist",
+     "favorite": false,
+     "added_by": "Desk agent",
+     "added_via": "mcp",
+     "created_at": "2026-12-01T05:00:00Z",
+     "updated_at": "2026-12-01T05:50:00Z",
+     "collections": [
+      {
+       "id": 3,
+       "slug": "desk",
+       "name": "Desk",
+       "emoji": ""
+      },
+      {
+       "id": 1,
+       "slug": "home-server",
+       "name": "Home Server",
+       "emoji": "🖥️"
+      }
+     ],
+     "offers": [
+      {
+       "id": 2,
+       "seller": "B",
+       "domain": "b.example",
+       "url": "https://b.example/u",
+       "price": 3499.0,
+       "mrp": null,
+       "currency": "INR",
+       "in_stock": null,
+       "delivery": "",
+       "note": "",
+       "checked_at": "2026-12-01T06:00:00Z",
+       "checked_by": "Sam",
+       "check_error": "",
+       "previous_price": 3799.0,
+       "low": 3499.0,
+       "high": 3799.0
+      },
+      {
+       "id": 4,
+       "seller": "C",
+       "domain": "c.example",
+       "url": "https://c.example/u",
+       "price": 3700.0,
+       "mrp": null,
+       "currency": "INR",
+       "in_stock": null,
+       "delivery": "",
+       "note": "",
+       "checked_at": "2026-12-01T05:30:00Z",
+       "checked_by": "Script",
+       "check_error": "",
+       "previous_price": null,
+       "low": 3700.0,
+       "high": 3700.0
+      },
+      {
+       "id": 1,
+       "seller": "A",
+       "domain": "a.example",
+       "url": "https://a.example/u",
+       "price": 3999.0,
+       "mrp": null,
+       "currency": "INR",
+       "in_stock": null,
+       "delivery": "",
+       "note": "",
+       "checked_at": "2026-12-01T05:00:00Z",
+       "checked_by": "Desk agent",
+       "check_error": "",
+       "previous_price": null,
+       "low": 3999.0,
+       "high": 3999.0
+      }
+     ],
+     "best": {
+      "price": 3499.0,
+      "seller": "B",
+      "offer": 2,
+      "currency": "INR"
+     },
+     "stores": 3,
+     "spread": 500.0,
+     "deal": false,
+     "ask": {
+      "id": 1,
+      "prompt": "Find a small UPS",
+      "worker": "Desk agent"
+     }
+    }
+   ]
+  },
+  "/products/1": {
+   "product": {
+    "id": 1,
+    "name": "UPS 650",
+    "brand": "",
+    "category": "",
+    "summary": "",
+    "why": "",
+    "notes": "for the shelf",
+    "specs": [
+     [
+      "Power",
+      "650 VA"
+     ]
+    ],
+    "pros": [],
+    "cons": [],
+    "rating": null,
+    "rating_count": null,
+    "image": null,
+    "image_source": "",
+    "target_price": null,
+    "status": "shortlist",
+    "favorite": false,
+    "added_by": "Desk agent",
+    "added_via": "mcp",
+    "created_at": "2026-12-01T05:00:00Z",
+    "updated_at": "2026-12-01T05:50:00Z",
+    "collections": [
+     {
+      "id": 3,
+      "slug": "desk",
+      "name": "Desk",
+      "emoji": ""
+     },
+     {
+      "id": 1,
+      "slug": "home-server",
+      "name": "Home Server",
+      "emoji": "🖥️"
+     }
+    ],
+    "offers": [
+     {
+      "id": 2,
+      "seller": "B",
+      "domain": "b.example",
+      "url": "https://b.example/u",
+      "price": 3499.0,
+      "mrp": null,
+      "currency": "INR",
+      "in_stock": null,
+      "delivery": "",
+      "note": "",
+      "checked_at": "2026-12-01T06:00:00Z",
+      "checked_by": "Sam",
+      "check_error": "",
+      "previous_price": 3799.0,
+      "low": 3499.0,
+      "high": 3799.0,
+      "history": [
+       {
+        "price": 3799.0,
+        "at": "2026-12-01T05:00:00Z",
+        "by": "Desk agent"
+       },
+       {
+        "price": 3499.0,
+        "at": "2026-12-01T06:00:00Z",
+        "by": "Sam"
+       }
+      ]
+     },
+     {
+      "id": 4,
+      "seller": "C",
+      "domain": "c.example",
+      "url": "https://c.example/u",
+      "price": 3700.0,
+      "mrp": null,
+      "currency": "INR",
+      "in_stock": null,
+      "delivery": "",
+      "note": "",
+      "checked_at": "2026-12-01T05:30:00Z",
+      "checked_by": "Script",
+      "check_error": "",
+      "previous_price": null,
+      "low": 3700.0,
+      "high": 3700.0,
+      "history": [
+       {
+        "price": 3700.0,
+        "at": "2026-12-01T05:30:00Z",
+        "by": "Script"
+       }
+      ]
+     },
+     {
+      "id": 1,
+      "seller": "A",
+      "domain": "a.example",
+      "url": "https://a.example/u",
+      "price": 3999.0,
+      "mrp": null,
+      "currency": "INR",
+      "in_stock": null,
+      "delivery": "",
+      "note": "",
+      "checked_at": "2026-12-01T05:00:00Z",
+      "checked_by": "Desk agent",
+      "check_error": "",
+      "previous_price": null,
+      "low": 3999.0,
+      "high": 3999.0,
+      "history": [
+       {
+        "price": 3999.0,
+        "at": "2026-12-01T05:00:00Z",
+        "by": "Desk agent"
+       }
+      ]
+     }
+    ],
+    "best": {
+     "price": 3499.0,
+     "seller": "B",
+     "offer": 2,
+     "currency": "INR"
+    },
+    "stores": 3,
+    "spread": 500.0,
+    "deal": false,
+    "ask": {
+     "id": 1,
+     "prompt": "Find a small UPS",
+     "worker": "Desk agent"
+    },
+    "comparisons": [
+     {
+      "id": 1,
+      "name": "Shelf",
+      "products": [
+       1,
+       2
+      ],
+      "verdict": "The UPS first.",
+      "verdict_by": "Sam",
+      "verdict_at": "2026-12-01T07:40:00Z",
+      "created_by": "Sam",
+      "created_at": "2026-12-01T07:40:00Z",
+      "updated_at": "2026-12-01T07:40:00Z",
+      "collection": null,
+      "images": []
+     }
+    ]
+   }
+  },
+  "/asks": {
+   "asks": [
+    {
+     "id": 3,
+     "prompt": "A dock for the desk",
+     "collection": null,
+     "budget": null,
+     "agent": "codex",
+     "status": "queued",
+     "worker": "",
+     "notes": [],
+     "summary": "",
+     "created_by": "Sam",
+     "created_at": "2026-12-01T08:30:00Z",
+     "started_at": null,
+     "finished_at": null,
+     "products": 0
+    },
+    {
+     "id": 2,
+     "prompt": "A quiet fan",
+     "collection": null,
+     "budget": null,
+     "agent": "",
+     "status": "cancelled",
+     "worker": "",
+     "notes": [],
+     "summary": "",
+     "created_by": "Sam",
+     "created_at": "2026-12-01T08:10:00Z",
+     "started_at": null,
+     "finished_at": "2026-12-01T08:20:00Z",
+     "products": 0
+    },
+    {
+     "id": 1,
+     "prompt": "Find a small UPS",
+     "collection": {
+      "id": 1,
+      "slug": "home-server",
+      "name": "Home Server",
+      "emoji": "🖥️"
+     },
+     "budget": 5000.0,
+     "agent": "",
+     "status": "done",
+     "worker": "Desk agent",
+     "notes": [
+      {
+       "at": "2026-12-01T04:50:00Z",
+       "text": "Picked up by Desk agent."
+      }
+     ],
+     "summary": "One UPS.",
+     "created_by": "Sam",
+     "created_at": "2026-12-01T04:40:00Z",
+     "started_at": "2026-12-01T04:50:00Z",
+     "finished_at": "2026-12-01T05:10:00Z",
+     "products": 1
+    }
+   ],
+   "runners": []
+  },
+  "/asks?status=open": {
+   "asks": [
+    {
+     "id": 3,
+     "prompt": "A dock for the desk",
+     "collection": null,
+     "budget": null,
+     "agent": "codex",
+     "status": "queued",
+     "worker": "",
+     "notes": [],
+     "summary": "",
+     "created_by": "Sam",
+     "created_at": "2026-12-01T08:30:00Z",
+     "started_at": null,
+     "finished_at": null,
+     "products": 0
+    }
+   ],
+   "runners": []
+  },
+  "/asks?status=done&limit=1": {
+   "asks": [
+    {
+     "id": 1,
+     "prompt": "Find a small UPS",
+     "collection": {
+      "id": 1,
+      "slug": "home-server",
+      "name": "Home Server",
+      "emoji": "🖥️"
+     },
+     "budget": 5000.0,
+     "agent": "",
+     "status": "done",
+     "worker": "Desk agent",
+     "notes": [
+      {
+       "at": "2026-12-01T04:50:00Z",
+       "text": "Picked up by Desk agent."
+      }
+     ],
+     "summary": "One UPS.",
+     "created_by": "Sam",
+     "created_at": "2026-12-01T04:40:00Z",
+     "started_at": "2026-12-01T04:50:00Z",
+     "finished_at": "2026-12-01T05:10:00Z",
+     "products": 1
+    }
+   ],
+   "runners": []
+  },
+  "/asks/1": {
+   "ask": {
+    "id": 1,
+    "prompt": "Find a small UPS",
+    "collection": {
+     "id": 1,
+     "slug": "home-server",
+     "name": "Home Server",
+     "emoji": "🖥️"
+    },
+    "budget": 5000.0,
+    "agent": "",
+    "status": "done",
+    "worker": "Desk agent",
+    "notes": [
+     {
+      "at": "2026-12-01T04:50:00Z",
+      "text": "Picked up by Desk agent."
+     }
+    ],
+    "summary": "One UPS.",
+    "created_by": "Sam",
+    "created_at": "2026-12-01T04:40:00Z",
+    "started_at": "2026-12-01T04:50:00Z",
+    "finished_at": "2026-12-01T05:10:00Z",
+    "products": 1,
+    "items": [
+     {
+      "id": 1,
+      "name": "UPS 650",
+      "brand": "",
+      "category": "",
+      "summary": "",
+      "why": "",
+      "notes": "for the shelf",
+      "specs": [
+       [
+        "Power",
+        "650 VA"
+       ]
+      ],
+      "pros": [],
+      "cons": [],
+      "rating": null,
+      "rating_count": null,
+      "image": null,
+      "image_source": "",
+      "target_price": null,
+      "status": "shortlist",
+      "favorite": false,
+      "added_by": "Desk agent",
+      "added_via": "mcp",
+      "created_at": "2026-12-01T05:00:00Z",
+      "updated_at": "2026-12-01T05:50:00Z",
+      "collections": [
+       {
+        "id": 3,
+        "slug": "desk",
+        "name": "Desk",
+        "emoji": ""
+       },
+       {
+        "id": 1,
+        "slug": "home-server",
+        "name": "Home Server",
+        "emoji": "🖥️"
+       }
+      ],
+      "offers": [
+       {
+        "id": 2,
+        "seller": "B",
+        "domain": "b.example",
+        "url": "https://b.example/u",
+        "price": 3499.0,
+        "mrp": null,
+        "currency": "INR",
+        "in_stock": null,
+        "delivery": "",
+        "note": "",
+        "checked_at": "2026-12-01T06:00:00Z",
+        "checked_by": "Sam",
+        "check_error": "",
+        "previous_price": 3799.0,
+        "low": 3499.0,
+        "high": 3799.0
+       },
+       {
+        "id": 4,
+        "seller": "C",
+        "domain": "c.example",
+        "url": "https://c.example/u",
+        "price": 3700.0,
+        "mrp": null,
+        "currency": "INR",
+        "in_stock": null,
+        "delivery": "",
+        "note": "",
+        "checked_at": "2026-12-01T05:30:00Z",
+        "checked_by": "Script",
+        "check_error": "",
+        "previous_price": null,
+        "low": 3700.0,
+        "high": 3700.0
+       },
+       {
+        "id": 1,
+        "seller": "A",
+        "domain": "a.example",
+        "url": "https://a.example/u",
+        "price": 3999.0,
+        "mrp": null,
+        "currency": "INR",
+        "in_stock": null,
+        "delivery": "",
+        "note": "",
+        "checked_at": "2026-12-01T05:00:00Z",
+        "checked_by": "Desk agent",
+        "check_error": "",
+        "previous_price": null,
+        "low": 3999.0,
+        "high": 3999.0
+       }
+      ],
+      "best": {
+       "price": 3499.0,
+       "seller": "B",
+       "offer": 2,
+       "currency": "INR"
+      },
+      "stores": 3,
+      "spread": 500.0,
+      "deal": false,
+      "ask": {
+       "id": 1,
+       "prompt": "Find a small UPS",
+       "worker": "Desk agent"
+      }
+     }
+    ]
+   }
+  },
+  "/comparisons": {
+   "comparisons": [
+    {
+     "id": 1,
+     "name": "Shelf",
+     "products": [
+      1,
+      2
+     ],
+     "verdict": "The UPS first.",
+     "verdict_by": "Sam",
+     "verdict_at": "2026-12-01T07:40:00Z",
+     "created_by": "Sam",
+     "created_at": "2026-12-01T07:40:00Z",
+     "updated_at": "2026-12-01T07:40:00Z",
+     "collection": null,
+     "images": []
+    }
+   ]
+  },
+  "/comparisons/1": {
+   "comparison": {
+    "id": 1,
+    "name": "Shelf",
+    "products": [
+     1,
+     2
+    ],
+    "verdict": "The UPS first.",
+    "verdict_by": "Sam",
+    "verdict_at": "2026-12-01T07:40:00Z",
+    "created_by": "Sam",
+    "created_at": "2026-12-01T07:40:00Z",
+    "updated_at": "2026-12-01T07:40:00Z",
+    "collection": null,
+    "view": {
+     "items": [
+      {
+       "id": 1,
+       "name": "UPS 650",
+       "brand": "",
+       "category": "",
+       "summary": "",
+       "why": "",
+       "notes": "for the shelf",
+       "specs": [
+        [
+         "Power",
+         "650 VA"
+        ]
+       ],
+       "pros": [],
+       "cons": [],
+       "rating": null,
+       "rating_count": null,
+       "image": null,
+       "image_source": "",
+       "target_price": null,
+       "status": "shortlist",
+       "favorite": false,
+       "added_by": "Desk agent",
+       "added_via": "mcp",
+       "created_at": "2026-12-01T05:00:00Z",
+       "updated_at": "2026-12-01T05:50:00Z",
+       "collections": [
+        {
+         "id": 3,
+         "slug": "desk",
+         "name": "Desk",
+         "emoji": ""
+        },
+        {
+         "id": 1,
+         "slug": "home-server",
+         "name": "Home Server",
+         "emoji": "🖥️"
+        }
+       ],
+       "offers": [
+        {
+         "id": 2,
+         "seller": "B",
+         "domain": "b.example",
+         "url": "https://b.example/u",
+         "price": 3499.0,
+         "mrp": null,
+         "currency": "INR",
+         "in_stock": null,
+         "delivery": "",
+         "note": "",
+         "checked_at": "2026-12-01T06:00:00Z",
+         "checked_by": "Sam",
+         "check_error": "",
+         "previous_price": 3799.0,
+         "low": 3499.0,
+         "high": 3799.0
+        },
+        {
+         "id": 4,
+         "seller": "C",
+         "domain": "c.example",
+         "url": "https://c.example/u",
+         "price": 3700.0,
+         "mrp": null,
+         "currency": "INR",
+         "in_stock": null,
+         "delivery": "",
+         "note": "",
+         "checked_at": "2026-12-01T05:30:00Z",
+         "checked_by": "Script",
+         "check_error": "",
+         "previous_price": null,
+         "low": 3700.0,
+         "high": 3700.0
+        },
+        {
+         "id": 1,
+         "seller": "A",
+         "domain": "a.example",
+         "url": "https://a.example/u",
+         "price": 3999.0,
+         "mrp": null,
+         "currency": "INR",
+         "in_stock": null,
+         "delivery": "",
+         "note": "",
+         "checked_at": "2026-12-01T05:00:00Z",
+         "checked_by": "Desk agent",
+         "check_error": "",
+         "previous_price": null,
+         "low": 3999.0,
+         "high": 3999.0
+        }
+       ],
+       "best": {
+        "price": 3499.0,
+        "seller": "B",
+        "offer": 2,
+        "currency": "INR"
+       },
+       "stores": 3,
+       "spread": 500.0,
+       "deal": false,
+       "ask": {
+        "id": 1,
+        "prompt": "Find a small UPS",
+        "worker": "Desk agent"
+       }
+      },
+      {
+       "id": 2,
+       "name": "Switch 8",
+       "brand": "",
+       "category": "",
+       "summary": "",
+       "why": "",
+       "notes": "",
+       "specs": [
+        [
+         "Ports",
+         "8"
+        ]
+       ],
+       "pros": [],
+       "cons": [],
+       "rating": null,
+       "rating_count": null,
+       "image": null,
+       "image_source": "",
+       "target_price": null,
+       "status": "idea",
+       "favorite": false,
+       "added_by": "Desk agent",
+       "added_via": "mcp",
+       "created_at": "2026-12-01T05:20:00Z",
+       "updated_at": "2026-12-01T06:10:00Z",
+       "collections": [
+        {
+         "id": 1,
+         "slug": "home-server",
+         "name": "Home Server",
+         "emoji": "🖥️"
+        }
+       ],
+       "offers": [
+        {
+         "id": 3,
+         "seller": "A",
+         "domain": "a.example",
+         "url": "https://a.example/s",
+         "price": 1999.0,
+         "mrp": null,
+         "currency": "INR",
+         "in_stock": null,
+         "delivery": "",
+         "note": "",
+         "checked_at": "2026-12-01T06:10:00Z",
+         "checked_by": "SmartShop",
+         "check_error": "",
+         "previous_price": 2149.0,
+         "low": 1999.0,
+         "high": 2149.0
+        }
+       ],
+       "best": {
+        "price": 1999.0,
+        "seller": "A",
+        "offer": 3,
+        "currency": "INR"
+       },
+       "stores": 1,
+       "spread": 0,
+       "deal": false,
+       "ask": null
+      }
+     ],
+     "specs": [
+      {
+       "key": "Power",
+       "values": [
+        "650 VA",
+        ""
+       ],
+       "differs": true
+      },
+      {
+       "key": "Ports",
+       "values": [
+        "",
+        "8"
+       ],
+       "differs": true
+      }
+     ],
+     "cheapest": 1999.0,
+     "best_rated": null,
+     "sellers": [
+      "A",
+      "B",
+      "C"
+     ]
+    }
+   }
+  },
+  "/activity": {
+   "activity": [
+    {
+     "id": 24,
+     "at": "2026-12-01T08:30:00Z",
+     "who": "Sam",
+     "via": "web",
+     "action": "ask.create",
+     "target": "A dock for the desk",
+     "detail": {
+      "ask": 3
+     },
+     "can_undo": false,
+     "undone": false
+    },
+    {
+     "id": 23,
+     "at": "2026-12-01T08:20:00Z",
+     "who": "Sam",
+     "via": "web",
+     "action": "ask.cancel",
+     "target": "A quiet fan",
+     "detail": {
+      "ask": 2
+     },
+     "can_undo": false,
+     "undone": false
+    },
+    {
+     "id": 22,
+     "at": "2026-12-01T08:10:00Z",
+     "who": "Sam",
+     "via": "web",
+     "action": "ask.create",
+     "target": "A quiet fan",
+     "detail": {
+      "ask": 2
+     },
+     "can_undo": false,
+     "undone": false
+    },
+    {
+     "id": 21,
+     "at": "2026-12-01T08:00:00Z",
+     "who": "Desk agent",
+     "via": "mcp",
+     "action": "product.uncollect",
+     "target": "Switch 8",
+     "detail": {
+      "product": 2,
+      "collection": "Desk"
+     },
+     "can_undo": true,
+     "undone": false
+    },
+    {
+     "id": 20,
+     "at": "2026-12-01T07:50:00Z",
+     "who": "Desk agent",
+     "via": "mcp",
+     "action": "product.collect",
+     "target": "Switch 8",
+     "detail": {
+      "product": 2,
+      "collection": "Desk"
+     },
+     "can_undo": true,
+     "undone": false
+    },
+    {
+     "id": 19,
+     "at": "2026-12-01T07:40:00Z",
+     "who": "Sam",
+     "via": "web",
+     "action": "comparison.create",
+     "target": "Shelf",
+     "detail": {
+      "comparison": 1
+     },
+     "can_undo": true,
+     "undone": false
+    },
+    {
+     "id": 18,
+     "at": "2026-12-01T07:30:00Z",
+     "who": "Sam",
+     "via": "web",
+     "action": "collection.trash",
+     "target": "Old ideas",
+     "detail": {
+      "collection": 2
+     },
+     "can_undo": true,
+     "undone": false
+    },
+    {
+     "id": 17,
+     "at": "2026-12-01T07:20:00Z",
+     "who": "Sam",
+     "via": "web",
+     "action": "undo",
+     "target": "Kept lamp",
+     "detail": {
+      "undid": "product.trash",
+      "activity": 16
+     },
+     "can_undo": false,
+     "undone": false
+    },
+    {
+     "id": 16,
+     "at": "2026-12-01T07:00:00Z",
+     "who": "Sam",
+     "via": "web",
+     "action": "product.trash",
+     "target": "Kept lamp",
+     "detail": {
+      "product": 4
+     },
+     "can_undo": false,
+     "undone": true
+    },
+    {
+     "id": 15,
+     "at": "2026-12-01T06:50:00Z",
+     "who": "Sam",
+     "via": "web",
+     "action": "product.add",
+     "target": "Kept lamp",
+     "detail": {
+      "product": 4,
+      "offers": 0,
+      "collections": [],
+      "ask": null
+     },
+     "can_undo": true,
+     "undone": false
+    },
+    {
+     "id": 14,
+     "at": "2026-12-01T06:40:00Z",
+     "who": "Sam",
+     "via": "web",
+     "action": "product.trash",
+     "target": "Gone lamp",
+     "detail": {
+      "product": 3
+     },
+     "can_undo": true,
+     "undone": false
+    },
+    {
+     "id": 13,
+     "at": "2026-12-01T06:30:00Z",
+     "who": "Sam",
+     "via": "web",
+     "action": "product.add",
+     "target": "Gone lamp",
+     "detail": {
+      "product": 3,
+      "offers": 0,
+      "collections": [],
+      "ask": null
+     },
+     "can_undo": true,
+     "undone": false
+    },
+    {
+     "id": 12,
+     "at": "2026-12-01T06:10:00Z",
+     "who": "SmartShop",
+     "via": "smartshop",
+     "action": "offer.price",
+     "target": "A: Switch 8",
+     "detail": {
+      "product": 2,
+      "offer": 3,
+      "from": 2149.0,
+      "to": 1999.0
+     },
+     "can_undo": true,
+     "undone": false
+    },
+    {
+     "id": 11,
+     "at": "2026-12-01T06:00:00Z",
+     "who": "Sam",
+     "via": "web",
+     "action": "offer.price",
+     "target": "B: UPS 650",
+     "detail": {
+      "product": 1,
+      "offer": 2,
+      "from": 3799.0,
+      "to": 3499.0
+     },
+     "can_undo": true,
+     "undone": false
+    },
+    {
+     "id": 10,
+     "at": "2026-12-01T05:50:00Z",
+     "who": "Sam",
+     "via": "web",
+     "action": "product.update",
+     "target": "UPS 650",
+     "detail": {
+      "product": 1,
+      "fields": [
+       "notes",
+       "status"
+      ]
+     },
+     "can_undo": true,
+     "undone": false
+    },
+    {
+     "id": 9,
+     "at": "2026-12-01T05:30:00Z",
+     "who": "Script",
+     "via": "api",
+     "action": "product.merge",
+     "target": "UPS 650",
+     "detail": {
+      "product": 1,
+      "offers": 1,
+      "collections": [
+       3
+      ],
+      "ask": null
+     },
+     "can_undo": false,
+     "undone": false
+    },
+    {
+     "id": 8,
+     "at": "2026-12-01T05:30:00Z",
+     "who": "Script",
+     "via": "api",
+     "action": "collection.create",
+     "target": "Desk",
+     "detail": {
+      "collection": 3
+     },
+     "can_undo": true,
+     "undone": false
+    },
+    {
+     "id": 7,
+     "at": "2026-12-01T05:20:00Z",
+     "who": "Desk agent",
+     "via": "mcp",
+     "action": "product.add",
+     "target": "Switch 8",
+     "detail": {
+      "product": 2,
+      "offers": 1,
+      "collections": [
+       1
+      ],
+      "ask": null
+     },
+     "can_undo": true,
+     "undone": false
+    },
+    {
+     "id": 6,
+     "at": "2026-12-01T05:10:00Z",
+     "who": "Desk agent",
+     "via": "mcp",
+     "action": "ask.done",
+     "target": "Find a small UPS",
+     "detail": {
+      "ask": 1
+     },
+     "can_undo": false,
+     "undone": false
+    },
+    {
+     "id": 5,
+     "at": "2026-12-01T05:00:00Z",
+     "who": "Desk agent",
+     "via": "mcp",
+     "action": "product.add",
+     "target": "UPS 650",
+     "detail": {
+      "product": 1,
+      "offers": 2,
+      "collections": [
+       1
+      ],
+      "ask": 1
+     },
+     "can_undo": true,
+     "undone": false
+    },
+    {
+     "id": 4,
+     "at": "2026-12-01T04:50:00Z",
+     "who": "Desk agent",
+     "via": "mcp",
+     "action": "ask.claim",
+     "target": "Find a small UPS",
+     "detail": {
+      "ask": 1,
+      "worker": "Desk agent"
+     },
+     "can_undo": false,
+     "undone": false
+    },
+    {
+     "id": 3,
+     "at": "2026-12-01T04:40:00Z",
+     "who": "Sam",
+     "via": "web",
+     "action": "ask.create",
+     "target": "Find a small UPS",
+     "detail": {
+      "ask": 1
+     },
+     "can_undo": false,
+     "undone": false
+    },
+    {
+     "id": 2,
+     "at": "2026-12-01T04:30:00Z",
+     "who": "Sam",
+     "via": "web",
+     "action": "collection.create",
+     "target": "Old ideas",
+     "detail": {
+      "collection": 2
+     },
+     "can_undo": true,
+     "undone": false
+    },
+    {
+     "id": 1,
+     "at": "2026-12-01T04:20:00Z",
+     "who": "Sam",
+     "via": "web",
+     "action": "collection.create",
+     "target": "Home Server",
+     "detail": {
+      "collection": 1
+     },
+     "can_undo": true,
+     "undone": false
+    }
+   ]
+  },
+  "/activity?limit=5": {
+   "activity": [
+    {
+     "id": 24,
+     "at": "2026-12-01T08:30:00Z",
+     "who": "Sam",
+     "via": "web",
+     "action": "ask.create",
+     "target": "A dock for the desk",
+     "detail": {
+      "ask": 3
+     },
+     "can_undo": false,
+     "undone": false
+    },
+    {
+     "id": 23,
+     "at": "2026-12-01T08:20:00Z",
+     "who": "Sam",
+     "via": "web",
+     "action": "ask.cancel",
+     "target": "A quiet fan",
+     "detail": {
+      "ask": 2
+     },
+     "can_undo": false,
+     "undone": false
+    },
+    {
+     "id": 22,
+     "at": "2026-12-01T08:10:00Z",
+     "who": "Sam",
+     "via": "web",
+     "action": "ask.create",
+     "target": "A quiet fan",
+     "detail": {
+      "ask": 2
+     },
+     "can_undo": false,
+     "undone": false
+    },
+    {
+     "id": 21,
+     "at": "2026-12-01T08:00:00Z",
+     "who": "Desk agent",
+     "via": "mcp",
+     "action": "product.uncollect",
+     "target": "Switch 8",
+     "detail": {
+      "product": 2,
+      "collection": "Desk"
+     },
+     "can_undo": true,
+     "undone": false
+    },
+    {
+     "id": 20,
+     "at": "2026-12-01T07:50:00Z",
+     "who": "Desk agent",
+     "via": "mcp",
+     "action": "product.collect",
+     "target": "Switch 8",
+     "detail": {
+      "product": 2,
+      "collection": "Desk"
+     },
+     "can_undo": true,
+     "undone": false
+    }
+   ]
+  },
+  "/activity?limit=5&before=12": {
+   "activity": [
+    {
+     "id": 11,
+     "at": "2026-12-01T06:00:00Z",
+     "who": "Sam",
+     "via": "web",
+     "action": "offer.price",
+     "target": "B: UPS 650",
+     "detail": {
+      "product": 1,
+      "offer": 2,
+      "from": 3799.0,
+      "to": 3499.0
+     },
+     "can_undo": true,
+     "undone": false
+    },
+    {
+     "id": 10,
+     "at": "2026-12-01T05:50:00Z",
+     "who": "Sam",
+     "via": "web",
+     "action": "product.update",
+     "target": "UPS 650",
+     "detail": {
+      "product": 1,
+      "fields": [
+       "notes",
+       "status"
+      ]
+     },
+     "can_undo": true,
+     "undone": false
+    },
+    {
+     "id": 9,
+     "at": "2026-12-01T05:30:00Z",
+     "who": "Script",
+     "via": "api",
+     "action": "product.merge",
+     "target": "UPS 650",
+     "detail": {
+      "product": 1,
+      "offers": 1,
+      "collections": [
+       3
+      ],
+      "ask": null
+     },
+     "can_undo": false,
+     "undone": false
+    },
+    {
+     "id": 8,
+     "at": "2026-12-01T05:30:00Z",
+     "who": "Script",
+     "via": "api",
+     "action": "collection.create",
+     "target": "Desk",
+     "detail": {
+      "collection": 3
+     },
+     "can_undo": true,
+     "undone": false
+    },
+    {
+     "id": 7,
+     "at": "2026-12-01T05:20:00Z",
+     "who": "Desk agent",
+     "via": "mcp",
+     "action": "product.add",
+     "target": "Switch 8",
+     "detail": {
+      "product": 2,
+      "offers": 1,
+      "collections": [
+       1
+      ],
+      "ask": null
+     },
+     "can_undo": true,
+     "undone": false
+    }
+   ]
+  },
+  "/categories": {
+   "categories": []
+  }
+ },
+ "mcp": [
+  [
+   "shop_overview",
+   {},
+   {
+    "account": "sam@example.com",
+    "key": "Desk agent",
+    "scope": "full",
+    "currency": "INR",
+    "collections": [
+     {
+      "id": 3,
+      "slug": "desk",
+      "name": "Desk",
+      "description": "",
+      "products": 1,
+      "basket": 3499.0,
+      "budget": null
+     },
+     {
+      "id": 1,
+      "slug": "home-server",
+      "name": "Home Server",
+      "description": "",
+      "products": 2,
+      "basket": 5498.0,
+      "budget": 5000.0
+     }
+    ],
+    "open_asks": [
+     {
+      "id": 3,
+      "prompt": "A dock for the desk",
+      "status": "queued",
+      "worker": "",
+      "budget": null,
+      "agent": "codex",
+      "collection": null
+     }
+    ],
+    "counts": {
+     "products": 3,
+     "offers": 4,
+     "stores": 3,
+     "comparisons": 1
+    }
+   }
+  ],
+  [
+   "list_collections",
+   {},
+   {
+    "collections": [
+     {
+      "id": 3,
+      "slug": "desk",
+      "name": "Desk",
+      "description": "",
+      "products": 1,
+      "basket": 3499.0,
+      "budget": null
+     },
+     {
+      "id": 1,
+      "slug": "home-server",
+      "name": "Home Server",
+      "description": "",
+      "products": 2,
+      "basket": 5498.0,
+      "budget": 5000.0
+     }
+    ]
+   }
+  ],
+  [
+   "list_products",
+   {},
+   {
+    "products": [
+     {
+      "id": 4,
+      "name": "Kept lamp",
+      "brand": "",
+      "category": "",
+      "status": "idea",
+      "summary": "",
+      "best": null,
+      "collections": [],
+      "offers": [],
+      "has_picture": false,
+      "specs": 0
+     },
+     {
+      "id": 2,
+      "name": "Switch 8",
+      "brand": "",
+      "category": "",
+      "status": "idea",
+      "summary": "",
+      "best": {
+       "price": 1999.0,
+       "seller": "A",
+       "offer": 3,
+       "currency": "INR"
+      },
+      "collections": [
+       "Home Server"
+      ],
+      "offers": [
+       {
+        "id": 3,
+        "seller": "A",
+        "price": 1999.0,
+        "in_stock": null,
+        "url": "https://a.example/s",
+        "checked_at": "2026-12-01T06:10:00Z"
+       }
+      ],
+      "has_picture": false,
+      "specs": 1
+     },
+     {
+      "id": 1,
+      "name": "UPS 650",
+      "brand": "",
+      "category": "",
+      "status": "shortlist",
+      "summary": "",
+      "best": {
+       "price": 3499.0,
+       "seller": "B",
+       "offer": 2,
+       "currency": "INR"
+      },
+      "collections": [
+       "Desk",
+       "Home Server"
+      ],
+      "offers": [
+       {
+        "id": 2,
+        "seller": "B",
+        "price": 3499.0,
+        "in_stock": null,
+        "url": "https://b.example/u",
+        "checked_at": "2026-12-01T06:00:00Z"
+       },
+       {
+        "id": 4,
+        "seller": "C",
+        "price": 3700.0,
+        "in_stock": null,
+        "url": "https://c.example/u",
+        "checked_at": "2026-12-01T05:30:00Z"
+       },
+       {
+        "id": 1,
+        "seller": "A",
+        "price": 3999.0,
+        "in_stock": null,
+        "url": "https://a.example/u",
+        "checked_at": "2026-12-01T05:00:00Z"
+       }
+      ],
+      "has_picture": false,
+      "specs": 1
+     }
+    ]
+   }
+  ],
+  [
+   "list_products",
+   {
+    "query": "ups",
+    "limit": 5
+   },
+   {
+    "products": [
+     {
+      "id": 1,
+      "name": "UPS 650",
+      "brand": "",
+      "category": "",
+      "status": "shortlist",
+      "summary": "",
+      "best": {
+       "price": 3499.0,
+       "seller": "B",
+       "offer": 2,
+       "currency": "INR"
+      },
+      "collections": [
+       "Desk",
+       "Home Server"
+      ],
+      "offers": [
+       {
+        "id": 2,
+        "seller": "B",
+        "price": 3499.0,
+        "in_stock": null,
+        "url": "https://b.example/u",
+        "checked_at": "2026-12-01T06:00:00Z"
+       },
+       {
+        "id": 4,
+        "seller": "C",
+        "price": 3700.0,
+        "in_stock": null,
+        "url": "https://c.example/u",
+        "checked_at": "2026-12-01T05:30:00Z"
+       },
+       {
+        "id": 1,
+        "seller": "A",
+        "price": 3999.0,
+        "in_stock": null,
+        "url": "https://a.example/u",
+        "checked_at": "2026-12-01T05:00:00Z"
+       }
+      ],
+      "has_picture": false,
+      "specs": 1
+     }
+    ]
+   }
+  ],
+  [
+   "get_product",
+   {
+    "product": 1
+   },
+   {
+    "product": {
+     "id": 1,
+     "name": "UPS 650",
+     "brand": "",
+     "category": "",
+     "summary": "",
+     "why": "",
+     "notes": "for the shelf",
+     "specs": [
+      [
+       "Power",
+       "650 VA"
+      ]
+     ],
+     "pros": [],
+     "cons": [],
+     "rating": null,
+     "rating_count": null,
+     "image": null,
+     "image_source": "",
+     "target_price": null,
+     "status": "shortlist",
+     "favorite": false,
+     "added_by": "Desk agent",
+     "added_via": "mcp",
+     "created_at": "2026-12-01T05:00:00Z",
+     "updated_at": "2026-12-01T05:50:00Z",
+     "collections": [
+      {
+       "id": 3,
+       "slug": "desk",
+       "name": "Desk",
+       "emoji": ""
+      },
+      {
+       "id": 1,
+       "slug": "home-server",
+       "name": "Home Server",
+       "emoji": "🖥️"
+      }
+     ],
+     "offers": [
+      {
+       "id": 2,
+       "seller": "B",
+       "domain": "b.example",
+       "url": "https://b.example/u",
+       "price": 3499.0,
+       "mrp": null,
+       "currency": "INR",
+       "in_stock": null,
+       "delivery": "",
+       "note": "",
+       "checked_at": "2026-12-01T06:00:00Z",
+       "checked_by": "Sam",
+       "check_error": "",
+       "previous_price": 3799.0,
+       "low": 3499.0,
+       "high": 3799.0,
+       "history": [
+        {
+         "price": 3799.0,
+         "at": "2026-12-01T05:00:00Z",
+         "by": "Desk agent"
+        },
+        {
+         "price": 3499.0,
+         "at": "2026-12-01T06:00:00Z",
+         "by": "Sam"
+        }
+       ]
+      },
+      {
+       "id": 4,
+       "seller": "C",
+       "domain": "c.example",
+       "url": "https://c.example/u",
+       "price": 3700.0,
+       "mrp": null,
+       "currency": "INR",
+       "in_stock": null,
+       "delivery": "",
+       "note": "",
+       "checked_at": "2026-12-01T05:30:00Z",
+       "checked_by": "Script",
+       "check_error": "",
+       "previous_price": null,
+       "low": 3700.0,
+       "high": 3700.0,
+       "history": [
+        {
+         "price": 3700.0,
+         "at": "2026-12-01T05:30:00Z",
+         "by": "Script"
+        }
+       ]
+      },
+      {
+       "id": 1,
+       "seller": "A",
+       "domain": "a.example",
+       "url": "https://a.example/u",
+       "price": 3999.0,
+       "mrp": null,
+       "currency": "INR",
+       "in_stock": null,
+       "delivery": "",
+       "note": "",
+       "checked_at": "2026-12-01T05:00:00Z",
+       "checked_by": "Desk agent",
+       "check_error": "",
+       "previous_price": null,
+       "low": 3999.0,
+       "high": 3999.0,
+       "history": [
+        {
+         "price": 3999.0,
+         "at": "2026-12-01T05:00:00Z",
+         "by": "Desk agent"
+        }
+       ]
+      }
+     ],
+     "best": {
+      "price": 3499.0,
+      "seller": "B",
+      "offer": 2,
+      "currency": "INR"
+     },
+     "stores": 3,
+     "spread": 500.0,
+     "deal": false,
+     "ask": {
+      "id": 1,
+      "prompt": "Find a small UPS",
+      "worker": "Desk agent"
+     }
+    }
+   }
+  ],
+  [
+   "list_comparisons",
+   {},
+   {
+    "comparisons": [
+     {
+      "id": 1,
+      "name": "Shelf",
+      "products": [
+       1,
+       2
+      ],
+      "verdict": "The UPS first.",
+      "verdict_by": "Sam"
+     }
+    ]
+   }
+  ],
+  [
+   "list_asks",
+   {},
+   {
+    "asks": [
+     {
+      "id": 3,
+      "prompt": "A dock for the desk",
+      "status": "queued",
+      "worker": "",
+      "budget": null,
+      "agent": "codex",
+      "products": 0,
+      "summary": "",
+      "created_at": "2026-12-01T08:30:00Z",
+      "collection": null
+     }
+    ]
+   }
+  ],
+  [
+   "list_asks",
+   {
+    "status": ""
+   },
+   {
+    "asks": [
+     {
+      "id": 3,
+      "prompt": "A dock for the desk",
+      "status": "queued",
+      "worker": "",
+      "budget": null,
+      "agent": "codex",
+      "products": 0,
+      "summary": "",
+      "created_at": "2026-12-01T08:30:00Z",
+      "collection": null
+     },
+     {
+      "id": 2,
+      "prompt": "A quiet fan",
+      "status": "cancelled",
+      "worker": "",
+      "budget": null,
+      "agent": "",
+      "products": 0,
+      "summary": "",
+      "created_at": "2026-12-01T08:10:00Z",
+      "collection": null
+     },
+     {
+      "id": 1,
+      "prompt": "Find a small UPS",
+      "status": "done",
+      "worker": "Desk agent",
+      "budget": 5000.0,
+      "agent": "",
+      "products": 1,
+      "summary": "One UPS.",
+      "created_at": "2026-12-01T04:40:00Z",
+      "collection": "Home Server"
+     }
+    ]
+   }
+  ],
+  [
+   "recent_activity",
+   {},
+   {
+    "activity": [
+     {
+      "id": 24,
+      "at": "2026-12-01T08:30:00Z",
+      "who": "Sam",
+      "via": "web",
+      "action": "ask.create",
+      "target": "A dock for the desk",
+      "detail": {
+       "ask": 3
+      },
+      "can_undo": false,
+      "undone": false
+     },
+     {
+      "id": 23,
+      "at": "2026-12-01T08:20:00Z",
+      "who": "Sam",
+      "via": "web",
+      "action": "ask.cancel",
+      "target": "A quiet fan",
+      "detail": {
+       "ask": 2
+      },
+      "can_undo": false,
+      "undone": false
+     },
+     {
+      "id": 22,
+      "at": "2026-12-01T08:10:00Z",
+      "who": "Sam",
+      "via": "web",
+      "action": "ask.create",
+      "target": "A quiet fan",
+      "detail": {
+       "ask": 2
+      },
+      "can_undo": false,
+      "undone": false
+     },
+     {
+      "id": 21,
+      "at": "2026-12-01T08:00:00Z",
+      "who": "Desk agent",
+      "via": "mcp",
+      "action": "product.uncollect",
+      "target": "Switch 8",
+      "detail": {
+       "product": 2,
+       "collection": "Desk"
+      },
+      "can_undo": true,
+      "undone": false
+     },
+     {
+      "id": 20,
+      "at": "2026-12-01T07:50:00Z",
+      "who": "Desk agent",
+      "via": "mcp",
+      "action": "product.collect",
+      "target": "Switch 8",
+      "detail": {
+       "product": 2,
+       "collection": "Desk"
+      },
+      "can_undo": true,
+      "undone": false
+     },
+     {
+      "id": 19,
+      "at": "2026-12-01T07:40:00Z",
+      "who": "Sam",
+      "via": "web",
+      "action": "comparison.create",
+      "target": "Shelf",
+      "detail": {
+       "comparison": 1
+      },
+      "can_undo": true,
+      "undone": false
+     },
+     {
+      "id": 18,
+      "at": "2026-12-01T07:30:00Z",
+      "who": "Sam",
+      "via": "web",
+      "action": "collection.trash",
+      "target": "Old ideas",
+      "detail": {
+       "collection": 2
+      },
+      "can_undo": true,
+      "undone": false
+     },
+     {
+      "id": 17,
+      "at": "2026-12-01T07:20:00Z",
+      "who": "Sam",
+      "via": "web",
+      "action": "undo",
+      "target": "Kept lamp",
+      "detail": {
+       "undid": "product.trash",
+       "activity": 16
+      },
+      "can_undo": false,
+      "undone": false
+     },
+     {
+      "id": 16,
+      "at": "2026-12-01T07:00:00Z",
+      "who": "Sam",
+      "via": "web",
+      "action": "product.trash",
+      "target": "Kept lamp",
+      "detail": {
+       "product": 4
+      },
+      "can_undo": false,
+      "undone": true
+     },
+     {
+      "id": 15,
+      "at": "2026-12-01T06:50:00Z",
+      "who": "Sam",
+      "via": "web",
+      "action": "product.add",
+      "target": "Kept lamp",
+      "detail": {
+       "product": 4,
+       "offers": 0,
+       "collections": [],
+       "ask": null
+      },
+      "can_undo": true,
+      "undone": false
+     },
+     {
+      "id": 14,
+      "at": "2026-12-01T06:40:00Z",
+      "who": "Sam",
+      "via": "web",
+      "action": "product.trash",
+      "target": "Gone lamp",
+      "detail": {
+       "product": 3
+      },
+      "can_undo": true,
+      "undone": false
+     },
+     {
+      "id": 13,
+      "at": "2026-12-01T06:30:00Z",
+      "who": "Sam",
+      "via": "web",
+      "action": "product.add",
+      "target": "Gone lamp",
+      "detail": {
+       "product": 3,
+       "offers": 0,
+       "collections": [],
+       "ask": null
+      },
+      "can_undo": true,
+      "undone": false
+     },
+     {
+      "id": 12,
+      "at": "2026-12-01T06:10:00Z",
+      "who": "SmartShop",
+      "via": "smartshop",
+      "action": "offer.price",
+      "target": "A: Switch 8",
+      "detail": {
+       "product": 2,
+       "offer": 3,
+       "from": 2149.0,
+       "to": 1999.0
+      },
+      "can_undo": true,
+      "undone": false
+     },
+     {
+      "id": 11,
+      "at": "2026-12-01T06:00:00Z",
+      "who": "Sam",
+      "via": "web",
+      "action": "offer.price",
+      "target": "B: UPS 650",
+      "detail": {
+       "product": 1,
+       "offer": 2,
+       "from": 3799.0,
+       "to": 3499.0
+      },
+      "can_undo": true,
+      "undone": false
+     },
+     {
+      "id": 10,
+      "at": "2026-12-01T05:50:00Z",
+      "who": "Sam",
+      "via": "web",
+      "action": "product.update",
+      "target": "UPS 650",
+      "detail": {
+       "product": 1,
+       "fields": [
+        "notes",
+        "status"
+       ]
+      },
+      "can_undo": true,
+      "undone": false
+     },
+     {
+      "id": 9,
+      "at": "2026-12-01T05:30:00Z",
+      "who": "Script",
+      "via": "api",
+      "action": "product.merge",
+      "target": "UPS 650",
+      "detail": {
+       "product": 1,
+       "offers": 1,
+       "collections": [
+        3
+       ],
+       "ask": null
+      },
+      "can_undo": false,
+      "undone": false
+     },
+     {
+      "id": 8,
+      "at": "2026-12-01T05:30:00Z",
+      "who": "Script",
+      "via": "api",
+      "action": "collection.create",
+      "target": "Desk",
+      "detail": {
+       "collection": 3
+      },
+      "can_undo": true,
+      "undone": false
+     },
+     {
+      "id": 7,
+      "at": "2026-12-01T05:20:00Z",
+      "who": "Desk agent",
+      "via": "mcp",
+      "action": "product.add",
+      "target": "Switch 8",
+      "detail": {
+       "product": 2,
+       "offers": 1,
+       "collections": [
+        1
+       ],
+       "ask": null
+      },
+      "can_undo": true,
+      "undone": false
+     },
+     {
+      "id": 6,
+      "at": "2026-12-01T05:10:00Z",
+      "who": "Desk agent",
+      "via": "mcp",
+      "action": "ask.done",
+      "target": "Find a small UPS",
+      "detail": {
+       "ask": 1
+      },
+      "can_undo": false,
+      "undone": false
+     },
+     {
+      "id": 5,
+      "at": "2026-12-01T05:00:00Z",
+      "who": "Desk agent",
+      "via": "mcp",
+      "action": "product.add",
+      "target": "UPS 650",
+      "detail": {
+       "product": 1,
+       "offers": 2,
+       "collections": [
+        1
+       ],
+       "ask": 1
+      },
+      "can_undo": true,
+      "undone": false
+     },
+     {
+      "id": 4,
+      "at": "2026-12-01T04:50:00Z",
+      "who": "Desk agent",
+      "via": "mcp",
+      "action": "ask.claim",
+      "target": "Find a small UPS",
+      "detail": {
+       "ask": 1,
+       "worker": "Desk agent"
+      },
+      "can_undo": false,
+      "undone": false
+     },
+     {
+      "id": 3,
+      "at": "2026-12-01T04:40:00Z",
+      "who": "Sam",
+      "via": "web",
+      "action": "ask.create",
+      "target": "Find a small UPS",
+      "detail": {
+       "ask": 1
+      },
+      "can_undo": false,
+      "undone": false
+     },
+     {
+      "id": 2,
+      "at": "2026-12-01T04:30:00Z",
+      "who": "Sam",
+      "via": "web",
+      "action": "collection.create",
+      "target": "Old ideas",
+      "detail": {
+       "collection": 2
+      },
+      "can_undo": true,
+      "undone": false
+     },
+     {
+      "id": 1,
+      "at": "2026-12-01T04:20:00Z",
+      "who": "Sam",
+      "via": "web",
+      "action": "collection.create",
+      "target": "Home Server",
+      "detail": {
+       "collection": 1
+      },
+      "can_undo": true,
+      "undone": false
+     }
+    ]
+   }
+  ],
+  [
+   "recent_activity",
+   {
+    "limit": 4
+   },
+   {
+    "activity": [
+     {
+      "id": 24,
+      "at": "2026-12-01T08:30:00Z",
+      "who": "Sam",
+      "via": "web",
+      "action": "ask.create",
+      "target": "A dock for the desk",
+      "detail": {
+       "ask": 3
+      },
+      "can_undo": false,
+      "undone": false
+     },
+     {
+      "id": 23,
+      "at": "2026-12-01T08:20:00Z",
+      "who": "Sam",
+      "via": "web",
+      "action": "ask.cancel",
+      "target": "A quiet fan",
+      "detail": {
+       "ask": 2
+      },
+      "can_undo": false,
+      "undone": false
+     },
+     {
+      "id": 22,
+      "at": "2026-12-01T08:10:00Z",
+      "who": "Sam",
+      "via": "web",
+      "action": "ask.create",
+      "target": "A quiet fan",
+      "detail": {
+       "ask": 2
+      },
+      "can_undo": false,
+      "undone": false
+     },
+     {
+      "id": 21,
+      "at": "2026-12-01T08:00:00Z",
+      "who": "Desk agent",
+      "via": "mcp",
+      "action": "product.uncollect",
+      "target": "Switch 8",
+      "detail": {
+       "product": 2,
+       "collection": "Desk"
+      },
+      "can_undo": true,
+      "undone": false
+     }
+    ]
+   }
+  ]
+ ],
+ "tools": {
+  "full": {
+   "shop_overview": [],
+   "list_collections": [],
+   "list_products": [
+    "collection",
+    "limit",
+    "query",
+    "status"
+   ],
+   "get_product": [
+    "product"
+   ],
+   "read_link": [
+    "url"
+   ],
+   "compare_products": [
+    "products"
+   ],
+   "list_comparisons": [],
+   "list_asks": [
+    "status"
+   ],
+   "recent_activity": [
+    "limit"
+   ],
+   "create_collection": [
+    "budget",
+    "description",
+    "emoji",
+    "name"
+   ],
+   "add_product": [
+    "ask_id",
+    "brand",
+    "category",
+    "collections",
+    "cons",
+    "image_base64",
+    "image_url",
+    "name",
+    "offers",
+    "pros",
+    "rating",
+    "rating_count",
+    "read_links",
+    "specs",
+    "status",
+    "summary",
+    "target_price",
+    "why"
+   ],
+   "add_offer": [
+    "ask_id",
+    "delivery",
+    "in_stock",
+    "mrp",
+    "note",
+    "price",
+    "product",
+    "read_link",
+    "seller",
+    "url"
+   ],
+   "update_offer": [
+    "delivery",
+    "in_stock",
+    "mrp",
+    "note",
+    "offer",
+    "price",
+    "seller"
+   ],
+   "remove_offer": [
+    "offer"
+   ],
+   "update_product": [
+    "brand",
+    "category",
+    "cons",
+    "name",
+    "product",
+    "pros",
+    "rating",
+    "specs",
+    "status",
+    "summary",
+    "target_price",
+    "why"
+   ],
+   "set_picture": [
+    "image_base64",
+    "image_url",
+    "product"
+   ],
+   "add_to_collection": [
+    "collection",
+    "product"
+   ],
+   "remove_from_collection": [
+    "collection",
+    "product"
+   ],
+   "trash_product": [
+    "product"
+   ],
+   "check_prices": [
+    "product"
+   ],
+   "create_comparison": [
+    "collection",
+    "name",
+    "products",
+    "verdict"
+   ],
+   "update_comparison": [
+    "comparison",
+    "name",
+    "products",
+    "verdict"
+   ],
+   "queue_ask": [
+    "agent",
+    "budget",
+    "collection",
+    "prompt"
+   ],
+   "next_ask": [
+    "agent",
+    "ask_id",
+    "worker"
+   ],
+   "ask_note": [
+    "ask_id",
+    "text"
+   ],
+   "finish_ask": [
+    "ask_id",
+    "failed",
+    "summary"
+   ],
+   "undo": [
+    "activity_id"
+   ]
+  },
+  "read": {
+   "shop_overview": [],
+   "list_collections": [],
+   "list_products": [
+    "collection",
+    "limit",
+    "query",
+    "status"
+   ],
+   "get_product": [
+    "product"
+   ],
+   "read_link": [
+    "url"
+   ],
+   "compare_products": [
+    "products"
+   ],
+   "list_comparisons": [],
+   "list_asks": [
+    "status"
+   ],
+   "recent_activity": [
+    "limit"
+   ]
+  }
+ }
+}

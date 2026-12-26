@@ -23,9 +23,11 @@ from .config import Settings
 from .db import DB, SYSTEM, ShopError
 from .guard import Guard
 from .mcp_tools import create_mcp
+from .notify import Notifier
 from .routes_auth import router as auth_router
 from .routes_shop import router as shop_router
 from .shop import Shop
+from .timewords import BadTime
 
 WEB = Path(__file__).parent / "web"
 HTML_CSP = ("default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; "
@@ -71,13 +73,16 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     settings.data.mkdir(parents=True, exist_ok=True)
     db = DB(settings.data / "smartshop.sqlite")
     bus = Bus()
-    shop = Shop(db, settings.data, bus, settings.currency, settings.allow_private_fetch, settings.lease_minutes)
+    notifier = Notifier("smartshop", db.path, settings.notify_url, settings.notify_key, settings.tz)
+    shop = Shop(db, settings.data, bus, settings.currency, settings.allow_private_fetch, settings.lease_minutes,
+                settings.tz, notifier)
     ai = AI(settings.ai, settings.ollama, settings.model)
 
     @asynccontextmanager
     async def lifespan(a: FastAPI) -> AsyncIterator[None]:
         bus.bind(asyncio.get_running_loop())
         tasks: list[asyncio.Task] = []
+        notifier.start()
         if settings.run_background:
             async def housekeeping() -> None:
                 while True:
@@ -100,6 +105,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         for t in tasks:
             with suppress(asyncio.CancelledError):
                 await t
+        await asyncio.to_thread(notifier.stop)
         await ai.aclose()
 
     app = FastAPI(title="SmartShop", version=__version__, docs_url="/api/docs", redoc_url=None,
@@ -118,6 +124,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @app.exception_handler(ShopError)
     async def _err(_: Request, e: ShopError) -> JSONResponse:
         return JSONResponse({"detail": e.detail}, status_code=e.status)
+
+    @app.exception_handler(BadTime)
+    async def _bad_time(_: Request, e: BadTime) -> JSONResponse:
+        return JSONResponse({"detail": str(e)}, status_code=400)
 
     @app.exception_handler(RequestValidationError)
     async def _invalid(_: Request, e: RequestValidationError) -> JSONResponse:
