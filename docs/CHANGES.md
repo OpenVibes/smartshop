@@ -26,8 +26,8 @@ Every app in this family answers questions about time the same way, so one sente
  "next_cursor": "412"}
 ```
 
-- `kind` is `<app>.<object>.<event>`. Events are `created`, `updated`, `deleted`, `restored`, and ones an app needs of its own (`build.failed`).
-- `object` is `<object>:<id>`. `title` is the title at that moment. `summary` is one short sentence and may be empty.
+- `kind` is `<app>.<object>.<event>`. Events are `created`, `updated`, `deleted`, `restored`, and ones an app needs of its own (`build.failed`). In an app with a trash, `deleted` is the move to the trash and `purged` the end of it.
+- `object` is `<object>:<id>`, or empty when a row isn't about one thing. `title` is the title at that moment. `summary` is one short sentence and may be empty.
 - `actor.type` is `me` (a person, signed in), `agent` (an API key) or `app` (the app itself). `via` is `web`, `phone`, `api`, `mcp` or `system`. For rows from before the app kept this, it says what it can tell and leaves the rest empty.
 - `kinds` filters by whole parts, with or without the app's name: `note`, `note.deleted`, `app.note`. Over REST they are separated by commas. `actor` is a type or a name.
 - `limit` is 50 unless given, at most 200. `next_cursor` is null on the last page; pass it back as `cursor` with the same filters.
