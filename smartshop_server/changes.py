@@ -19,6 +19,7 @@ EVENTS = {
     "product.picture": "product.updated", "product.collect": "product.updated", "product.uncollect": "product.updated",
     "product.trash": "product.deleted", "product.restore": "product.restored",
     "offer.add": "offer.created", "offer.price": "offer.price_changed", "offer.remove": "offer.deleted",
+    "offer.update": "offer.updated", "ask.release": "ask.released",
     "ask.create": "ask.created", "ask.claim": "ask.claimed", "ask.done": "ask.done", "ask.failed": "ask.failed",
     "ask.cancel": "ask.cancelled", "ask.retry": "ask.retried",
     "comparison.create": "comparison.created", "comparison.update": "comparison.updated",
@@ -31,7 +32,7 @@ CHUNK = 300
 
 
 def _money(v: Any) -> str:
-    return "no price" if v is None else f"{v:,.2f}".removesuffix(".00")
+    return "none" if v is None else f"{v:,.2f}".removesuffix(".00")
 
 
 def _count(n: int, one: str) -> str:
@@ -51,6 +52,7 @@ def _summary(action: str, d: dict[str, Any]) -> str:
         "offer.price": f"Price {_money(d.get('from'))} → {_money(d.get('to'))}",
         "ask.create": "Waiting for an agent",
         "ask.claim": f"Taken by {d['worker']}" if d.get("worker") else "Taken by an agent",
+        "ask.release": "Back in the queue, its agent went quiet",
         "ask.retry": "Asked again",
     }.get(action) or (f"Changed {', '.join(d['fields'])}" if d.get("fields") else "")
 

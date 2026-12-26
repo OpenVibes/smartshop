@@ -164,7 +164,8 @@ CREATE TABLE IF NOT EXISTS activity(
 """
 
 # Columns that came after 0.1.0: (table, column, type). They may be null, so an older version can still open the file.
-ADDED = [("asks", "updated_at", "REAL"), ("activity", "actor_type", "TEXT")]
+ADDED = [("asks", "updated_at", "REAL"), ("activity", "actor_type", "TEXT"),
+         ("activity", "quiet", "INTEGER")]          # 1: only `changes` shows the line, GET /activity stays as it was
 
 
 class ShopError(Exception):

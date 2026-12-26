@@ -103,12 +103,16 @@ class Shop:
 
     @together
     def log(self, a: Actor, action: str, target: str, detail: dict[str, Any] | None = None,
-            undo: dict[str, Any] | None = None) -> int:
-        """Every change passes here: a line in the log, and an alert when they are switched on."""
+            undo: dict[str, Any] | None = None, quiet: bool = False) -> int:
+        """Every change passes here: a line in the log, and an alert when they are switched on. Small things are
+        `quiet`: only `changes` lists them."""
         t = time.time()
-        aid = self.db.x("INSERT INTO activity(t,who,via,action,target,detail,undo,actor_type) VALUES(?,?,?,?,?,?,?,?)",
+        aid = self.db.x("INSERT INTO activity(t,who,via,action,target,detail,undo,actor_type,quiet) "
+                        "VALUES(?,?,?,?,?,?,?,?,?)",
                         (t, a.who[:80], a.via, action, target[:200], jdump(detail or {}),
-                         jdump(undo) if undo else None, a.kind)).lastrowid
+                         jdump(undo) if undo else None, a.kind, 1 if quiet else None)).lastrowid
+        if quiet:
+            return aid
         if self.notifier.enabled:
             self._alert(a, action, target, detail or {}, t)
         self.publish({"type": "activity", "id": aid, "action": action})
@@ -128,7 +132,7 @@ class Shop:
     def activity(self, limit: int = 60, before: int | None = None, start: str | None = None,
                  end: str | None = None) -> list[dict[str, Any]]:
         where, args = timewords.within(start, end, tz=self.tz, created="t")
-        rows = self.db.q(f"SELECT * FROM activity WHERE {' AND '.join(['(? IS NULL OR id<?)', *where])} "
+        rows = self.db.q(f"SELECT * FROM activity WHERE {' AND '.join(['quiet IS NULL', '(? IS NULL OR id<?)', *where])} "
                          "ORDER BY id DESC LIMIT ?", (before, before, *args, max(1, min(200, limit))))
         return [{"id": r["id"], "at": iso(r["t"]), "who": r["who"], "via": r["via"], "action": r["action"],
                  "target": r["target"], "detail": jload(r["detail"], {}),
@@ -595,6 +599,8 @@ class Shop:
         if not quiet:
             self.log(a, "product.update", p["name"], {"product": p["id"], "fields": [k for k in old if k != "norm"]},
                      {"op": "set", "table": "products", "id": p["id"], "fields": old})
+        elif old["favorite"] != sets["favorite"]:
+            self.log(a, "product.update", p["name"], {"product": p["id"], "fields": ["favorite"]}, quiet=True)
         self.publish({"type": "product", "id": p["id"]})
         return self.product(p["id"])
 
@@ -703,6 +709,8 @@ class Shop:
                 self.log(a, "offer.price", f"{seller}: {self._pname(pid)}",
                          {"product": pid, "offer": row["id"], "from": row["price"], "to": price},
                          {"op": "set", "table": "offers", "id": row["id"], "fields": old})
+            elif log:
+                self._offer_touched(a, row, sets)
             return {"id": row["id"], "new": False}
         if self.db.val("SELECT COUNT(*) FROM offers WHERE product_id=? AND trashed_at IS NULL", (pid,), 0) >= 30:
             raise Invalid("A product can have at most 30 offers.")
@@ -716,6 +724,13 @@ class Shop:
             self.log(a, "offer.add", f"{seller}: {self._pname(pid)}", {"product": pid, "offer": oid, "price": price},
                      {"op": "trash", "table": "offers", "id": oid})
         return {"id": oid, "new": True}
+
+    def _offer_touched(self, a: Actor, row: dict[str, Any], sets: dict[str, Any]) -> None:
+        """Stock, delivery and the like: too small for the activity list, but `changes` has them."""
+        fields = [k for k in ("price", "seller", "mrp", "in_stock", "delivery", "note") if k in sets and sets[k] != row[k]]
+        if fields:
+            self.log(a, "offer.update", f"{sets.get('seller', row['seller'])}: {self._pname(row['product_id'])}",
+                     {"product": row["product_id"], "offer": row["id"], "fields": fields}, quiet=True)
 
     def _pname(self, pid: int) -> str:
         return self.db.val("SELECT name FROM products WHERE id=?", (pid,), "")
@@ -789,6 +804,8 @@ class Shop:
             if price and row["price"] and price != row["price"]:
                 self.log(a, "offer.price", f"{row['seller']}: {self._pname(row['product_id'])}",
                          {"product": row["product_id"], "offer": row["id"], "from": row["price"], "to": price})
+            else:
+                self._offer_touched(a, row, sets)
         self.publish({"type": "product", "id": row["product_id"]})
         return {"ok": bool(price), "price": price, "error": sets["check_error"], "product": self.product(row["product_id"])}
 
@@ -947,9 +964,10 @@ class Shop:
     @together
     def sweep_asks(self) -> int:
         n = 0
-        for r in self.db.q("SELECT id, worker FROM asks WHERE status='working' AND lease_until < ?", (time.time(),)):
+        for r in self.db.q("SELECT id, prompt, worker FROM asks WHERE status='working' AND lease_until < ?", (time.time(),)):
             self.db.x("UPDATE asks SET status='queued', worker='', lease_until=NULL WHERE id=?", (r["id"],))
             self._note(r["id"], f"{r['worker'] or 'The agent'} went quiet, so the ask went back to the queue.")
+            self.log(SYSTEM, "ask.release", _clip(r["prompt"], 120), {"ask": r["id"]}, quiet=True)
             self.publish({"type": "ask", "id": r["id"], "status": "queued"})
             n += 1
         return n

@@ -138,9 +138,9 @@ The REST API is the same surface (`/api/docs` on your server), for scripts.
 
 ## What happened, and alerts
 
-Every list takes a time range, in the API and over MCP: `from`, `to` (a date, a time, or words such as `yesterday` and `last 7 days`) and `by=created|updated`. `changes` (`GET /api/v1/changes`) tells what was made, changed or deleted in that range, by you, an agent or SmartShop itself. The trash is never emptied, so what was deleted stays listed. The rules are in [docs/CHANGES.md](docs/CHANGES.md).
+Every list takes a time range, in the API and over MCP: `from`, `to` (a date, a time, or words such as `yesterday` and `last 7 days`) and `by=created|updated`. `changes` (`GET /api/v1/changes`) tells what was made, changed or deleted in that range, by you, an agent or SmartShop itself. The trash is never emptied, so what was deleted stays listed. Small things such as a star or a store's stock are only there, not in the activity list, and send no alert. The rules are in [docs/CHANGES.md](docs/CHANGES.md).
 
-With `NOTIFY_URL` and `NOTIFY_KEY` set, SmartShop posts an alert for each change to that address (`POST /api/v1/alerts`); without them it sends nothing. `smartshop.ask.created` needs an agent when you wrote the ask. All others are for information: `ask.claimed`, `.done`, `.failed`, `.cancelled`, `.retried`, `product.created`, `.updated`, `.deleted`, `.restored`, `offer.created`, `.price_changed`, `.deleted`, `.restored`, `.updated`, and `collection` and `comparison` with `.created`, `.updated`, `.deleted`, `.restored`.
+With `NOTIFY_URL` and `NOTIFY_KEY` set, SmartShop posts an alert for each change to that address (`POST /api/v1/alerts`); without them it sends nothing. `smartshop.ask.created` needs an agent when you wrote the ask. All others are for information: `ask.claimed`, `.done`, `.failed`, `.cancelled`, `.retried`, `product.created`, `.updated`, `.deleted`, `.restored`, `offer.created`, `.price_changed`, `.deleted`, `.restored`, `.updated` (an undone price), and `collection` and `comparison` with `.created`, `.updated`, `.deleted`, `.restored`.
 
 ## Asks and the runner
 

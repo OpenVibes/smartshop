@@ -204,6 +204,24 @@ def test_over_mcp_the_argument_is_called_from(live):
     assert bad.isError and "last 7 days" in bad.content[0].text
 
 
+def test_small_things_are_only_in_changes(client):
+    shop = client.app.state.shop
+    p = shop.add_product(ME, "Fan", offers=[{"url": "https://a.example/f", "price": 900}])["product"]
+    a = shop.create_ask(ME, "Find a lamp")
+    before = client.get("/api/v1/activity").json()
+    client.patch(f"/api/v1/products/{p['id']}", json={"favorite": True})
+    client.patch(f"/api/v1/products/{p['id']}", json={"favorite": True})
+    client.patch(f"/api/v1/offers/{p['offers'][0]['id']}", json={"in_stock": False})
+    client.app.state.db.x("UPDATE asks SET status='working', lease_until=0")
+    shop.sweep_asks()
+    assert client.get("/api/v1/activity").json() == before
+    rows = client.get("/api/v1/changes?limit=3").json()["changes"]
+    assert [(r["kind"], r["object"], r["summary"]) for r in rows] == [
+        ("smartshop.ask.released", f"ask:{a['id']}", "Back in the queue, its agent went quiet"),
+        ("smartshop.offer.updated", f"offer:{p['offers'][0]['id']}", "Changed in_stock"),
+        ("smartshop.product.updated", f"product:{p['id']}", "Changed favorite")]
+
+
 # ---------------------------------------------------------------- alerts
 
 class Pingdesk:
